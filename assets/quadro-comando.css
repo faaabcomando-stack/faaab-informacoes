@@ -232,3 +232,10 @@ body.hierarquia-comandos.hierarquia-capa .hier-group {
   .quadro-retrato.quadro-avatar-real{inset:max(170px,39%) 0 0;align-content:center}
   .quadro-nota-avatar{bottom:6px;font-size:9px}
 }
+
+/* Mantém a legenda legível acima do gradiente e dentro do quadro. */
+.quadro-nota-avatar { right: 8px; max-width: calc(100% - 16px); overflow-wrap: anywhere; background: #081d20e8; }
+.quadro-ocupante { min-width: 0; }
+@media (max-width: 700px) {
+  .quadro-nota-avatar { right: 8px; bottom: 8px; font-size: 11px; }
+}
