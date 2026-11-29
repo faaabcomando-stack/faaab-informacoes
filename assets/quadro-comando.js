@@ -12,6 +12,7 @@
   };
   let registry = null;
   let loaded = false;
+  let snapshotUnavailable = false;
 
   function safeAvatar(url) {
     try {
@@ -46,7 +47,7 @@
     const person = verified ? holder : old;
     const signature = JSON.stringify({
       key, estado: holder?.estado, usuario: person?.usuario_id,
-      nome: person?.nome_usuario, avatar: person?.avatar_url, loaded
+      nome: person?.nome_usuario, avatar: person?.avatar_url, loaded, snapshotUnavailable
     });
     // Compare antes de tocar no DOM: evita apagar a legenda e trocar a foto
     // por uma farda de referência a cada nova consulta sem mudanças.
@@ -64,7 +65,7 @@
       profile.textContent = person.nome_usuario
         ? "@" + person.nome_usuario : "Roblox #" + person.usuario_id;
       line.append(profile);
-      note.textContent = verified
+      note.textContent = verified && !snapshotUnavailable
         ? "Titular confirmado pelo cargo do grupo"
         : "Último titular confirmado · consulta temporariamente indisponível";
       const avatar = safeAvatar(person.avatar_url);
@@ -134,8 +135,10 @@
         throw new Error("Snapshot inválido");
       }
       registry = data;
+      snapshotUnavailable = false;
     }).catch(() => {
       // Não substituir uma consulta anterior por falha temporária do navegador.
+      snapshotUnavailable = true;
       if (!loaded) registry = null;
     }).finally(() => {
       pending = false;
