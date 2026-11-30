@@ -127,11 +127,13 @@
   function loadSnapshot() {
     if (pending) return;
     pending = true;
-    fetch(holdersUrl, { cache: "no-store" }).then(r => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    fetch(holdersUrl, { cache: "no-store", signal: controller.signal }).then(r => {
       if (!r.ok) throw new Error("Snapshot indisponível");
       return r.json();
     }).then(data => {
-      if (data?.versao !== 1 || !data.forcas || typeof data.forcas !== "object") {
+      if (data?.versao !== 1 || !data.forcas || typeof data.forcas !== "object" || Array.isArray(data.forcas)) {
         throw new Error("Snapshot inválido");
       }
       registry = data;
@@ -141,6 +143,7 @@
       snapshotUnavailable = true;
       if (!loaded) registry = null;
     }).finally(() => {
+      clearTimeout(timeout);
       pending = false;
       loaded = true;
       document.querySelectorAll("[data-quadro-comando]").forEach(el => {
