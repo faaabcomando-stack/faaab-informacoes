@@ -12,6 +12,7 @@
   };
   let registry = null;
   let loaded = false;
+  let snapshotUnavailable = false;
 
   function safeAvatar(url) {
     try {
@@ -31,10 +32,13 @@
     const image = container.querySelector(".quadro-retrato img");
     const figure = container.querySelector(".quadro-retrato");
     if (!caption || !image || !figure) return;
+    const extra = container.querySelector(".quadro-nota-avatar");
     const basePhoto = new URL(key + "-farda.webp", assetBase).href;
     const fallback = () => {
       figure.classList.remove("quadro-avatar-real");
       image.onerror = null;
+      image.onload = null;
+      if (extra) extra.textContent = "Farda ilustrativa · sem renderização do avatar";
       if (image.src !== basePhoto) image.src = basePhoto;
       image.alt = "Farda de referência da FAAAB, sem avatar de titular";
     };
@@ -43,7 +47,7 @@
     const person = verified ? holder : old;
     const signature = JSON.stringify({
       key, estado: holder?.estado, usuario: person?.usuario_id,
-      nome: person?.nome_usuario, avatar: person?.avatar_url, loaded
+      nome: person?.nome_usuario, avatar: person?.avatar_url, loaded, snapshotUnavailable
     });
     // Compare antes de tocar no DOM: evita apagar a legenda e trocar a foto
     // por uma farda de referência a cada nova consulta sem mudanças.
@@ -61,19 +65,24 @@
       profile.textContent = person.nome_usuario
         ? "@" + person.nome_usuario : "Roblox #" + person.usuario_id;
       line.append(profile);
-      note.textContent = verified
+      note.textContent = verified && !snapshotUnavailable
         ? "Titular confirmado pelo cargo do grupo"
         : "Último titular confirmado · consulta temporariamente indisponível";
       const avatar = safeAvatar(person.avatar_url);
       if (avatar) {
-        image.src = avatar;
-        image.alt = "Avatar atual de " + (person.nome_usuario || person.usuario_id) +
-          " no Roblox; não representa a farda aplicada";
-        figure.classList.add("quadro-avatar-real");
-        image.onerror = () => {
-          image.onerror = null;
-          fallback();
+        image.onload = () => {
+          image.onload = null;
+          figure.classList.add("quadro-avatar-real");
+          image.alt = "Miniatura 2D do avatar de " + (person.nome_usuario || person.usuario_id) +
+            " no Roblox; não representa a farda aplicada";
+          if (extra) extra.textContent = "Miniatura 2D do Roblox · farda não aplicada";
         };
+        image.onerror = () => {
+          fallback();
+          delete container.dataset.lastHolder;
+        };
+        if (extra) extra.textContent = "Carregando miniatura 2D do Roblox…";
+        image.src = avatar;
       }
     } else {
       const states = {
@@ -88,12 +97,6 @@
       note.textContent = "Imagem: farda de referência, sem titular identificado";
     }
     caption.append(line, note);
-    const extra = container.querySelector(".quadro-nota-avatar");
-    if (extra) {
-      extra.textContent = person && safeAvatar(person.avatar_url)
-        ? "Avatar atual do Roblox · uniforme do jogo não aplicado"
-        : "Farda ilustrativa · sem renderização do avatar";
-    }
   }
 
   function render(container, key) {
@@ -124,18 +127,23 @@
   function loadSnapshot() {
     if (pending) return;
     pending = true;
-    fetch(holdersUrl, { cache: "no-store" }).then(r => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    fetch(holdersUrl, { cache: "no-store", signal: controller.signal }).then(r => {
       if (!r.ok) throw new Error("Snapshot indisponível");
       return r.json();
     }).then(data => {
-      if (data?.versao !== 1 || !data.forcas || typeof data.forcas !== "object") {
+      if (data?.versao !== 1 || !data.forcas || typeof data.forcas !== "object" || Array.isArray(data.forcas)) {
         throw new Error("Snapshot inválido");
       }
       registry = data;
+      snapshotUnavailable = false;
     }).catch(() => {
       // Não substituir uma consulta anterior por falha temporária do navegador.
+      snapshotUnavailable = true;
       if (!loaded) registry = null;
     }).finally(() => {
+      clearTimeout(timeout);
       pending = false;
       loaded = true;
       document.querySelectorAll("[data-quadro-comando]").forEach(el => {
