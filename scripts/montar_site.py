@@ -5,6 +5,7 @@ A pasta _site é o único diretório enviado ao GitHub Pages.
 """
 from pathlib import Path
 import shutil
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "_site"
@@ -73,7 +74,29 @@ def build():
     missing = [str(p) for p in sorted(expected) if not (DEST / p).is_file()]
     if missing:
         raise RuntimeError("Fichas não publicadas: " + ", ".join(missing))
-    print(f"Enciclopédia: {len(expected)} páginas incluídas.")
+    # Todas as fichas usam o cabeçalho e rodapé do portal, com o tema preto editorial.
+    central = (ROOT / "hierarquia.html").read_text(encoding="utf-8")
+    header = re.search(r'<header class="header">.*?</header>', central, re.S).group()
+    footer = re.search(r'<footer class="footer">.*?</footer>', central, re.S).group()
+    for rel in sorted(expected):
+        path = DEST / rel
+        page = path.read_text(encoding="utf-8")
+        prefix = "../" * (len(rel.parts) - 1)
+        def localize(markup):
+            return re.sub(r'(href|src)="(?![#/]|https?:|mailto:)([^"]+)"',
+                          lambda m: m.group(1) + '="' + prefix + m.group(2) + '"', markup)
+        page, count = re.subn(r'<header(?:\s[^>]*)?>.*?</header>', lambda m: localize(header), page, count=1, flags=re.S)
+        if count != 1:
+            raise RuntimeError(f"Cabeçalho ausente: {rel}")
+        page, count = re.subn(r'<footer(?:\s[^>]*)?>.*?</footer>', lambda m: localize(footer), page, count=1, flags=re.S)
+        if count != 1:
+            raise RuntimeError(f"Rodapé ausente: {rel}")
+        page = re.sub(r'fichas-patentes\.css\?v=\d+', 'fichas-patentes.css?v=2', page)
+        page = re.sub(r'(<meta name="theme-color" content=")[^"]+', r'\g<1>#080809', page)
+        page = page.replace('</head>', f'<script defer src="{prefix}assets/site.js?v=8"></script><script defer src="{prefix}assets/fichas-patentes.js?v=2"></script></head>', 1)
+        page = re.sub(r'(<body[^>]*>)', r'\1<a class="skip" href="#conteudo">Ir para o conteúdo</a>', page, count=1)
+        path.write_text(page, encoding="utf-8")
+    print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
 
 
