@@ -14,7 +14,7 @@ if(document.body.classList.contains('hierarquia-capa'))document.body.dataset.hie
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=k=>'hierarquia.html?forca='+encodeURIComponent(k);
-const rankUrl=(k,n)=>'patente.html?forca='+encodeURIComponent(k)+'&patente='+encodeURIComponent(slug(n));
+const rankUrl=(k,n)=>'patentes/'+encodeURIComponent(k)+'/'+encodeURIComponent(slug(n))+'.html';
 const summaries={
  'Recruta':'Inicia a formação militar e aprende os procedimentos básicos. O Recruta não possui insígnia.',
  'Comodoro do Ar':'Posto adicional da FAAAB situado entre Coronel e Brigadeiro na FAB.',
