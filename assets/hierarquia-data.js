@@ -395,7 +395,7 @@ window.FAAAB_HIERARQUIAS = {
     ]
   },
   "contextoIngressos": {
-    "eb": "CAS realiza exames e registra o candidato. Após aprovação, Sargento ou superior pode aceitar o civil, que ingressa no grupo e aguarda seleção aberta de brigada. Aprovado na brigada, passa a Recruta. A Formação de Soldados é organizada pela brigada, com Internato e Instrução Básica; a promoção não é automática.",
+    "eb": "CAS realiza exames e registra o candidato. Após aprovação, Sargento ou superior pode aceitar o civil, que ingressa no grupo e aguarda uma seleção aberta de batalhão. Aprovado, ingressa como Recruta no batalhão e passa automaticamente a integrar a brigada à qual ele pertence, quando houver. A Formação de Soldados é organizada pela brigada, com Internato e Instrução Básica; a promoção não é automática.",
     "fab": "CAS examina e registra civis; Sargento ou superior pode aceitar o candidato para ingresso na FAB. As formações e seleções específicas após esse aceite ainda estão sendo definidas. A patente não substitui habilitação de pilotagem.",
     "mb": "CAS examina e registra civis; Sargento ou superior pode aceitar o candidato para ingresso na Marinha. O CFN integra a Marinha. A progressão e as seleções navais posteriores ao aceite precisam ser especificadas pela FAAAB.",
     "cbm": "O Corpo de Bombeiros Militar possui processo de ingresso próprio; o fluxo de recrutamento do CAS definido para EB, MB e FAB não deve ser aplicado automaticamente.",
@@ -403,8 +403,8 @@ window.FAAAB_HIERARQUIAS = {
   },
   "regrasDeAcesso": {
     "eb": {
-      "Recruta": "Aprovação em seleção de brigada aberta e formação inicial vinculada à brigada. A participação nos batalhões não faz parte desta etapa.",
-      "geral": "Lotação na brigada ou unidade indicada após formação e aceite. Cada batalhão possui critérios próprios de seleção, instrução e habilitação; o nível mínimo por batalhão ainda precisa ser aprovado."
+      "Recruta": "Aprovação em seleção aberta de batalhão. O Recruta pode integrar o batalhão desde o ingresso e passa automaticamente a integrar sua brigada, quando houver.",
+      "geral": "A lotação inicial é definida pela seleção de batalhão, inclusive para Recruta. A vinculação à brigada subordinante é automática, quando houver. Critérios específicos de cada unidade ainda dependem de definição."
     },
     "fab": {
       "geral": "Lotação em base, grupo ou unidade da FAB depende da formação e da seleção correspondente. Pilotagem é uma habilitação separada."
