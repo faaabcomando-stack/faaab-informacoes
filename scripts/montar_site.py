@@ -12,7 +12,7 @@ WEB_DIRS = {
     "acervo", "aeronautica", "assets", "bombeiros", "chec",
     "diretorias", "ensino", "escolas", "esg", "exercito",
     "governo", "hierarquia-piloto", "marinha", "ministerio-defesa",
-    "policia-militar", "portais", "publicacoes",
+    "policia-militar", "portais", "publicacoes", "patentes",
     "verificacao-png", "verificacao-visual",
 }
 WEB_ROOT = {"index.html", "hierarquia.html", "patente.html", "publicacoes.html", "creditos.html"}
@@ -66,6 +66,14 @@ def build():
             copied += 1
     if not (DEST / "assets/comando/titulares.json").is_file():
         raise RuntimeError("JSON de status do comando ausente da publicação")
+    # Impede uma publicação verde com fichas da enciclopédia ausentes.
+    expected = {p.relative_to(ROOT) for p in (ROOT / "patentes").rglob("*.html") if p.is_file()}
+    if not expected or Path("patentes/index.html") not in expected:
+        raise RuntimeError("Enciclopédia de patentes ausente do repositório")
+    missing = [str(p) for p in sorted(expected) if not (DEST / p).is_file()]
+    if missing:
+        raise RuntimeError("Fichas não publicadas: " + ", ".join(missing))
+    print(f"Enciclopédia: {len(expected)} páginas incluídas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
 
 
