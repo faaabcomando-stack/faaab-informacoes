@@ -92,6 +92,65 @@ def format_rank_page(page, rel, prefix):
     return page
 
 
+
+def audit_rank_output():
+    """Validate the actual publication, not only the source templates."""
+    from html.parser import HTMLParser
+    from urllib.parse import urlsplit, unquote
+    import json
+
+    class Page(HTMLParser):
+        def __init__(self, path):
+            super().__init__()
+            self.ids = []
+            self.links = []
+            self.tabs = []
+            self.panels = []
+            self.feed(path.read_text(encoding="utf-8"))
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if "id" in a:
+                self.ids.append(a["id"])
+            if tag == "a" and a.get("id", "").startswith("tab-"):
+                self.tabs.append(a.get("href", ""))
+            if "data-rank-panel" in a:
+                self.panels.append("#" + a.get("id", ""))
+            for attr in ("href", "src"):
+                if a.get(attr):
+                    self.links.append(a[attr])
+
+    pages = sorted((DEST / "patentes").rglob("*.html"))
+    parsed = {p: Page(p) for p in pages}
+    issues = []
+    for path, page in parsed.items():
+        if len(page.ids) != len(set(page.ids)):
+            raise RuntimeError(f"IDs duplicados: {path}")
+        if path.parent != DEST / "patentes":
+            if len(page.tabs) != 4 or page.tabs != page.panels:
+                raise RuntimeError(f"Abas inválidas: {path}")
+        for link in page.links:
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            raw = unquote(url.path)
+            if raw.startswith("/"):
+                continue
+            target = (path.parent / raw).resolve() if raw else path
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.is_file():
+                issues.append({"page": str(path.relative_to(DEST)), "link": link, "problem": "missing"})
+            elif url.fragment and target in parsed and unquote(url.fragment) not in parsed[target].ids:
+                issues.append({"page": str(path.relative_to(DEST)), "link": link, "problem": "missing fragment"})
+    report = {"pages": len(pages), "issues": issues}
+    (ROOT / "rank-link-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Auditoria das fichas publicadas: {len(pages)} páginas; {len(issues)} ocorrências.")
+    for issue in issues:
+        print("AVISO:", issue["page"], issue["link"], issue["problem"])
+    # Existing broken links are reported without preventing unrelated fixes.
+    # Broken tab structure, however, blocks deployment above.
+
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -146,9 +205,15 @@ def build():
         page = re.sub(r'(<body[^>]*>)', r'\1<a class="skip" href="#conteudo">Ir para o conteúdo</a>', page, count=1)
         page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
+    audit_rank_output()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
 
 
 if __name__ == "__main__":
+    import unittest
+    import test_rank_tabs
+    suite = unittest.defaultTestLoader.loadTestsFromModule(test_rank_tabs)
+    if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
+        raise SystemExit(1)
     build()
