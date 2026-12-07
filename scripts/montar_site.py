@@ -69,20 +69,24 @@ def format_rank_page(page, rel, prefix):
     sections = {m.group(1): m.group() for m in matches}
     if set(sections) != set(order) or len(matches) != len(order):
         raise RuntimeError(f"Seções inesperadas: {rel}")
-    ordered = []
-    labels = {}
-    for key in order:
-        section = sections[key]
-        heading = re.search(r'<h2>(.*?)</h2>', section, re.S).group(1)
-        labels[key] = heading
-        # Suprime apenas parágrafos literalmente repetidos no próprio artigo.
-        ordered.append(section)
+    groups = (
+        ("visao-geral", "Visão geral", ("origem", "progressao")),
+        ("formacao", "Ingresso e formação", ("ingresso", "cdp")),
+        ("atribuicoes-permissoes", "Atribuições e permissões", ("atribuicoes", "permissoes")),
+        ("historico", "Histórico e fontes", ("decisao", "fontes")),
+    )
+    tabs = '<nav class="rank-tabs" aria-label="Áreas da ficha">' + ''.join(
+        f'<a id="tab-{key}" href="#{key}">{label}</a>' for key, label, _ in groups) + '</nav>'
+    panels = ''.join(
+        f'<div class="rank-tab-panel" id="{key}" data-rank-panel="{key}">'
+        + ''.join(sections[section] for section in keys) + '</div>'
+        for key, _, keys in groups)
     first, last = matches[0].start(), matches[-1].end()
-    page = page[:first] + ''.join(ordered) + page[last:]
-    toc = '<nav class="toc" aria-label="Nesta ficha"><strong>Conteúdo</strong>' + ''.join(
-        f'<a href="#{key}">{labels[key]}</a>' for key in order) + '</nav>'
-    page = re.sub(r'<nav class="toc"[^>]*>.*?</nav>', lambda m: toc, page, count=1, flags=re.S)
-    page = page.replace('<div class="layout">', '<div class="layout">', 1)
+    page = page[:first] + panels + page[last:]
+    page, count = re.subn(r'<nav class="toc"[^>]*>.*?</nav>', lambda m: tabs, page, count=1, flags=re.S)
+    if count != 1:
+        raise RuntimeError(f"Navegação ausente: {rel}")
+    page = page.replace('<div class="layout">', '<div class="layout rank-tab-layout">', 1)
     # Identidade editorial, não uma classificação normativa.
     page = page.replace('<div class="stats">', '<div class="stats" aria-label="Resumo da ficha">', 1)
     return page
@@ -136,9 +140,9 @@ def build():
         page, count = re.subn(r'<footer(?:\s[^>]*)?>.*?</footer>', lambda m: localize(footer), page, count=1, flags=re.S)
         if count != 1:
             raise RuntimeError(f"Rodapé ausente: {rel}")
-        page = re.sub(r'fichas-patentes\.css\?v=\d+', 'fichas-patentes.css?v=3', page)
+        page = re.sub(r'fichas-patentes\.css\?v=\d+', 'fichas-patentes.css?v=4', page)
         page = re.sub(r'(<meta name="theme-color" content=")[^"]+', r'\g<1>#080809', page)
-        page = page.replace('</head>', f'<script defer src="{prefix}assets/site.js?v=8"></script><script defer src="{prefix}assets/fichas-patentes.js?v=3"></script></head>', 1)
+        page = page.replace('</head>', f'<script defer src="{prefix}assets/site.js?v=8"></script><script defer src="{prefix}assets/fichas-patentes.js?v=4"></script></head>', 1)
         page = re.sub(r'(<body[^>]*>)', r'\1<a class="skip" href="#conteudo">Ir para o conteúdo</a>', page, count=1)
         page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
