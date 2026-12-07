@@ -10,3 +10,53 @@ main.wrap{min-height:65vh;padding-bottom:52px}.crumb{font-size:.8rem;color:var(-
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.header-inner{min-height:72px;gap:12px}.identity img{width:42px;height:42px}.identity-text{display:none}.identity-mobile{display:flex;flex-direction:column;line-height:1.2}.identity-mobile strong{font-size:18px}.identity-mobile small{font-size:10px;color:#bcbcbc}.menu-toggle{display:inline-flex;flex:none;min-height:42px}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#111214;border-bottom:2px solid var(--gold);padding:8px 16px 16px;flex-direction:column;gap:0}.nav.is-open{display:flex}.nav a{font-size:14px;white-space:normal;padding:13px 8px;border-bottom:1px solid var(--line)}.nav a[aria-current=page]::after{display:none}.crumb{margin:18px 0;font-size:.75rem}.hero{grid-template-columns:minmax(0,1fr);gap:19px;padding:22px 0 24px}.hero h1{font-size:clamp(2.4rem,9vw,3.8rem)}.hero p{font-size:.96rem}.stats{margin-top:15px;gap:6px 14px}.figure{min-height:0;padding:16px}.figure img{max-height:116px}.figure:has(.no-insignia){min-height:0}.layout{display:block;margin-top:22px}.toc{position:static;border:0;border-bottom:1px solid var(--line);padding:0 0 15px;margin-bottom:25px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.toc strong{grid-column:1/-1;margin-bottom:4px}.toc a{font-size:.8rem;padding:8px 0}.panel{padding-bottom:22px;margin-bottom:22px}.panel h2{gap:9px}.rank-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.force-menu a{font-size:.68rem}.force-menu img{width:32px;height:32px}.force-title img{width:36px;height:36px}.force-title h2{font-size:1.15rem}.neighbors{gap:8px}.neighbors a,.neighbors span{padding:11px;font-size:.87rem}.footer-inner{gap:16px}}
 @media(max-width:360px){.wrap{width:calc(100% - 24px)}.rank-list{grid-template-columns:1fr}.force-menu{grid-template-columns:repeat(3,minmax(0,1fr))}.identity-mobile small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Ficha editorial: preto real, acentos FAAAB e fotografia institucional apenas na abertura. */
+:root{--bg:#080808;--paper:#101010;--ink:#efefef;--muted:#b4b4b4;--gold:#d3b98e;--line:#303030}
+.rank-article[data-force=eb]{--force-photo:url("fundo-hierarquia-faaab.webp")}
+.rank-article[data-force=fab]{--force-photo:url("fundo-fab-hierarquia.webp")}
+.rank-article[data-force=mb]{--force-photo:url("fundo-mb-hierarquia.webp")}
+.rank-article[data-force=cbm]{--force-photo:url("fundo-cbm-hierarquia.webp")}
+.rank-article[data-force=pm]{--force-photo:url("fundo-pm-hierarquia.webp")}
+.rank-article .rank-masthead{isolation:isolate;overflow:hidden;min-height:280px;padding:32px 30px;gap:30px;grid-template-columns:minmax(0,1fr) minmax(180px,240px);border-top:1px solid #514634;border-bottom:1px solid #39352e;background:#121212}
+.rank-masthead::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090909 4%,rgba(9,9,9,.96) 40%,rgba(9,9,9,.68) 100%),var(--force-photo);background-size:cover;background-position:center;pointer-events:none}
+.rank-masthead .eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.09em;font-size:.72rem}
+.rank-masthead .force-crest{width:32px;height:32px;object-fit:contain;flex:none}
+.rank-masthead h1{font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.08;letter-spacing:-.035em}
+.rank-masthead .figure{background:rgba(12,12,12,.86);border:1px solid #52504b;border-top:1px solid #8e7858;min-height:0;padding:18px}
+.rank-masthead .figure img{padding:6px;max-height:156px;max-width:148px;background:#dcdad5}
+.rank-masthead .figure-pending{align-self:end;gap:5px;padding:13px 14px;text-align:left;align-items:flex-start;background:#121212;border:0;border-left:2px solid #8e7858}
+.rank-masthead .figure-pending strong{font-size:.82rem;color:#ddd}
+.rank-masthead .stats{margin-top:19px;display:flex;gap:7px 14px}
+.rank-article .layout{grid-template-columns:215px minmax(0,1fr);gap:48px;margin-top:34px}
+.rank-article .toc{padding:8px 0 8px 15px;border-left:1px solid #444}
+.rank-article .toc a{font-size:.86rem;padding:9px 0}
+.rank-article .panel{padding:0 0 24px;margin:0 0 26px;border-color:#272727}
+.rank-article .panel h2{display:block;font-size:clamp(1.25rem,2.4vw,1.55rem);margin-bottom:14px;font-weight:720;letter-spacing:-.02em}
+.rank-article .panel h2::before{content:none}
+.rank-article .panel p,.rank-article .panel li{font-size:.96rem;line-height:1.75;max-width:76ch;color:#d1d1d1}
+.rank-article .panel#fontes{font-size:.85rem;border-bottom:0}
+.rank-article .panel#fontes p,.rank-article .panel#fontes li{font-size:.85rem;color:#b9b9b9}
+.rank-article .notice{background:#171613;border-left:2px solid #9b8159}
+.rank-article .neighbors a,.rank-article .neighbors span{background:#101010}
+.rank-index .hero-index{padding:28px 0 24px}
+.rank-index .hero-index h1{font-size:clamp(2.2rem,5vw,3.9rem)}
+.rank-index .force-menu{background:#101010;border:1px solid #292929}
+.rank-index .force-menu a{min-height:84px;border-right:1px solid #292929}
+@media(max-width:1000px){.rank-article .layout{grid-template-columns:170px minmax(0,1fr);gap:30px}}
+@media(max-width:760px){
+ .rank-article .rank-masthead{grid-template-columns:minmax(0,1fr);min-height:0;gap:16px;padding:22px 16px}
+ .rank-masthead::after{background:linear-gradient(100deg,rgba(9,9,9,.98),rgba(9,9,9,.83)),var(--force-photo);background-size:cover;background-position:center}
+ .rank-masthead h1{font-size:clamp(2rem,9vw,3.1rem);margin:10px 0 12px}
+ .rank-masthead .figure{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 12px;text-align:left;padding:12px}
+ .rank-masthead .figure img{grid-row:1/5;width:auto;max-width:90px;max-height:106px;justify-self:center}
+ .rank-masthead .figure:not(.figure-pending)>:not(img){grid-column:2}
+ .rank-masthead .figure-pending{display:flex;align-items:flex-start;gap:3px;padding:10px 12px}
+ .rank-article .layout{display:block;margin-top:20px}
+ .rank-article .toc{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:16px;border:0;border-bottom:1px solid #333;padding:0 0 12px;margin-bottom:22px;scrollbar-width:thin}
+ .rank-article .toc strong{display:none}
+ .rank-article .toc a{flex:none;white-space:nowrap;font-size:.8rem;padding:6px 0}
+ .rank-article .panel p,.rank-article .panel li{font-size:.93rem}
+ .rank-article .panel{margin-bottom:22px;padding-bottom:21px}
+ .rank-index .force-menu a{min-height:72px}
+}

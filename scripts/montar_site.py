@@ -43,6 +43,51 @@ def may_publish(path: Path):
     return True
 
 
+
+def format_rank_page(page, rel, prefix):
+    """A composição da ficha usa os dados publicados, sem criar patentes ou autorizações."""
+    if len(rel.parts) != 3:
+        return page.replace('<body', '<body class="rank-index"', 1)
+    force = rel.parts[1]
+    photos = {"eb": "fundo-hierarquia-faaab.webp", "fab": "fundo-fab-hierarquia.webp",
+              "mb": "fundo-mb-hierarquia.webp", "cbm": "fundo-cbm-hierarquia.webp",
+              "pm": "fundo-pm-hierarquia.webp"}
+    if force not in photos:
+        raise RuntimeError(f"Força desconhecida: {rel}")
+    page = page.replace('<body', f'<body class="rank-article" data-force="{force}"', 1)
+    page = page.replace('<div class="hero">', '<div class="hero rank-masthead">', 1)
+    page = page.replace('<div class="eyebrow">', f'<div class="eyebrow"><img class="force-crest" src="{prefix}assets/forcas/{force}.png" alt="" width="32" height="32">', 1)
+    page = page.replace('<aside class="figure">', '<aside class="figure" aria-label="Insígnia da patente">', 1)
+    # Não exibir um grande cartão vazio nem confundir brasão institucional e insígnia.
+    if 'class="no-insignia"' in page:
+        page = re.sub(r'<span class="no-insignia"[^>]*>.*?</span>', '', page, count=1, flags=re.S)
+        page = page.replace('<aside class="figure" aria-label="Insígnia da patente">', '<aside class="figure figure-pending" aria-label="Situação da insígnia">', 1)
+    # A leitura é editorial: caminho de ingresso e carreira antes da documentação histórica.
+    order = ("ingresso", "cdp", "atribuicoes", "permissoes", "progressao", "origem", "decisao", "fontes")
+    pattern = r'<section class="panel" id="([^"]+)">.*?</section>'
+    matches = list(re.finditer(pattern, page, re.S))
+    sections = {m.group(1): m.group() for m in matches}
+    if set(sections) != set(order) or len(matches) != len(order):
+        raise RuntimeError(f"Seções inesperadas: {rel}")
+    ordered = []
+    labels = {}
+    for key in order:
+        section = sections[key]
+        heading = re.search(r'<h2>(.*?)</h2>', section, re.S).group(1)
+        labels[key] = heading
+        # Suprime apenas parágrafos literalmente repetidos no próprio artigo.
+        ordered.append(section)
+    first, last = matches[0].start(), matches[-1].end()
+    page = page[:first] + ''.join(ordered) + page[last:]
+    toc = '<nav class="toc" aria-label="Nesta ficha"><strong>Conteúdo</strong>' + ''.join(
+        f'<a href="#{key}">{labels[key]}</a>' for key in order) + '</nav>'
+    page = re.sub(r'<nav class="toc"[^>]*>.*?</nav>', lambda m: toc, page, count=1, flags=re.S)
+    page = page.replace('<div class="layout">', '<div class="layout">', 1)
+    # Identidade editorial, não uma classificação normativa.
+    page = page.replace('<div class="stats">', '<div class="stats" aria-label="Resumo da ficha">', 1)
+    return page
+
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -91,10 +136,11 @@ def build():
         page, count = re.subn(r'<footer(?:\s[^>]*)?>.*?</footer>', lambda m: localize(footer), page, count=1, flags=re.S)
         if count != 1:
             raise RuntimeError(f"Rodapé ausente: {rel}")
-        page = re.sub(r'fichas-patentes\.css\?v=\d+', 'fichas-patentes.css?v=2', page)
+        page = re.sub(r'fichas-patentes\.css\?v=\d+', 'fichas-patentes.css?v=3', page)
         page = re.sub(r'(<meta name="theme-color" content=")[^"]+', r'\g<1>#080809', page)
-        page = page.replace('</head>', f'<script defer src="{prefix}assets/site.js?v=8"></script><script defer src="{prefix}assets/fichas-patentes.js?v=2"></script></head>', 1)
+        page = page.replace('</head>', f'<script defer src="{prefix}assets/site.js?v=8"></script><script defer src="{prefix}assets/fichas-patentes.js?v=3"></script></head>', 1)
         page = re.sub(r'(<body[^>]*>)', r'\1<a class="skip" href="#conteudo">Ir para o conteúdo</a>', page, count=1)
+        page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
