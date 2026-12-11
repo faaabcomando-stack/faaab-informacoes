@@ -16,7 +16,7 @@ WEB_DIRS = {
     "policia-militar", "portais", "publicacoes", "patentes",
     "verificacao-png", "verificacao-visual",
 }
-WEB_ROOT = {"index.html", "hierarquia.html", "patente.html", "publicacoes.html", "creditos.html"}
+WEB_ROOT = {"index.html", "hierarquia.html", "patente.html", "publicacoes.html", "creditos.html", "privacidade.html", "termos.html", "roblox-connect.html"}
 SUFFIXES = {".html", ".css", ".js", ".json", ".png", ".webp", ".jpg", ".jpeg",
             ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".txt", ".mp4", ".webm", ".pdf", ".glb"}
 BAD_NAMES = {".secret", ".env", ".roblosecurity", "secret", "secret.json",
@@ -161,6 +161,9 @@ def build():
         if src.is_file() and not src.is_symlink():
             shutil.copy2(src, DEST / name)
             copied += 1
+    for name in ("privacidade.html", "termos.html", "roblox-connect.html"):
+        if not (DEST / name).is_file():
+            raise RuntimeError(f"Página da integração Roblox ausente da publicação: {name}")
     for directory in WEB_DIRS:
         source = ROOT / directory
         if not source.is_dir() or source.is_symlink():
