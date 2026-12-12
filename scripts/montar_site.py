@@ -218,6 +218,36 @@ def prepare_search_index(dest=DEST):
         raise RuntimeError("Página inicial ausente do sitemap")
     ET.indent(urlset, space="  ")
     ET.ElementTree(urlset).write(dest / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    # Public reference index: plain Markdown with human-readable links; no private data.
+    # This supplements HTML and the XML sitemap; it is not an indexing requirement.
+    lines = [
+        "# FAAAB — Forças Armadas e Auxiliares Aliadas do Brasil",
+        "",
+        "> Projeto independente de simulação institucional no Roblox. Não representa instituições militares ou governamentais reais.",
+        "",
+        "## Referências principais",
+        "",
+        f"- [Portal institucional]({SITE_URL})",
+        f"- [Hierarquia geral]({SITE_URL}hierarquia.html)",
+        f"- [Enciclopédia de patentes]({SITE_URL}patentes/)",
+        f"- [Escolas e centros de ensino]({SITE_URL}ensino/)",
+        f"- [Ministério da Defesa]({SITE_URL}ministerio-defesa/)",
+        f"- [Governo FAAAB]({SITE_URL}governo/)",
+        f"- [Publicações]({SITE_URL}publicacoes.html)",
+        "",
+        "## Instituições",
+        "",
+        f"- [Exército Brasileiro]({SITE_URL}exercito/)",
+        f"- [Marinha do Brasil]({SITE_URL}marinha/)",
+        f"- [Força Aérea Brasileira]({SITE_URL}aeronautica/)",
+        f"- [Polícia Militar]({SITE_URL}policia-militar/)",
+        f"- [Corpo de Bombeiros Militar]({SITE_URL}bombeiros/)",
+        "",
+        f"Mapa de páginas públicas: {SITE_URL}sitemap.xml",
+        "",
+        "Consulte as páginas originais para regras, fontes e informações atualizadas.",
+    ]
+    (dest / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"SEO: {len(locations)} URLs públicas no sitemap.")
     return len(locations)
 
