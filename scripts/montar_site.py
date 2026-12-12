@@ -223,7 +223,7 @@ def prepare_search_index(dest=DEST):
     lines = [
         "# FAAAB — Forças Armadas e Auxiliares Aliadas do Brasil",
         "",
-        "> Projeto independente de simulação institucional no Roblox. Não representa instituições militares ou governamentais reais.",
+        "> Comunidade FAAAB no Roblox. Identidade e contexto do projeto: consulte a página inicial.",
         "",
         "## Referências principais",
         "",
@@ -251,6 +251,22 @@ def prepare_search_index(dest=DEST):
     print(f"SEO: {len(locations)} URLs públicas no sitemap.")
     return len(locations)
 
+
+
+def clean_repeated_identity(dest=DEST):
+    """Remove duplicated branding/disclaimers from public pages; preserve legal texts."""
+    for path in sorted(dest.rglob("*.html")):
+        rel = path.relative_to(dest)
+        if rel.as_posix() in {"privacidade.html", "termos.html", "roblox-connect.html"}:
+            continue
+        page = path.read_text(encoding="utf-8")
+        original = page
+        page = re.sub(r'<div class="wrap footer-legal">\s*Simulação independente no Roblox\. Sem vínculo com instituições militares ou governamentais oficiais\.\s*</div>', '', page, flags=re.I)
+        page = re.sub(r'\s*·\s*Simulação independente no Roblox[,\.]\s*[Ss]em vínculo com instituições(?: militares ou governamentais)? oficiais\.', '', page)
+        page = page.replace("portal da simulação FAAAB", "portal da FAAAB")
+        page = page.replace("componente anfíbio da simulação.", "componente anfíbio da FAAAB.")
+        if page != original:
+            path.write_text(page, encoding="utf-8")
 
 def build():
     if DEST.exists():
@@ -310,6 +326,7 @@ def build():
         page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
     audit_rank_output()
+    clean_repeated_identity()
     prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
