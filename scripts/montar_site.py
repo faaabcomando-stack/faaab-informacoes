@@ -218,6 +218,10 @@ def prepare_search_index(dest=DEST):
         raise RuntimeError("Página inicial ausente do sitemap")
     ET.indent(urlset, space="  ")
     ET.ElementTree(urlset).write(dest / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    # Google also supports UTF-8 plain text sitemaps (one absolute URL per line).
+    (dest / "sitemap.txt").write_text("\n".join(sorted(locations)) + "\n", encoding="utf-8")
+    assert set((dest / "sitemap.txt").read_text(encoding="utf-8").splitlines()) == locations
+
     # Public reference index: plain Markdown with human-readable links; no private data.
     # This supplements HTML and the XML sitemap; it is not an indexing requirement.
     lines = [
