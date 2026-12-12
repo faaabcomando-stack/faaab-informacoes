@@ -1,0 +1,41 @@
+/* FAAAB — portais de brigadas. Escopo local; preserva os estilos das outras instituições. */
+body.brigade-local{--local-ink:#263b2d;--local-paper:#f5f6f2;--local-rule:#d5ddd1;--local-accent:#9e8b58;margin:0;background:var(--local-paper);color:var(--local-ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+body.brigade-local.brigade-airborne{--local-ink:#344334;--local-accent:#8c7047}
+body.brigade-local.brigade-mountain{--local-ink:#3a4539;--local-accent:#82916e}
+body.brigade-local.brigade-mobile{--local-ink:#324743;--local-accent:#829f91}
+body.brigade-local:is(.brigade-armor,.brigade-heavy){--local-ink:#3e4430;--local-accent:#a29260}
+.brigade-local .wrap,.brigade-local .fx-wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.brigade-local :is(.topline,.fx-topline){height:5px;background:var(--local-accent)}
+.brigade-local :is(.mast,.fx-head){background:white;border-bottom:1px solid var(--local-rule)}
+.brigade-local :is(.mast-inner,.fx-head-inner){min-height:90px;gap:20px}
+.brigade-local :is(.brand strong,.fx-brand){font-size:clamp(18px,2.2vw,25px);font-weight:750;color:var(--local-ink);letter-spacing:-.025em}
+.brigade-local :is(.brand small,.fx-brand small){letter-spacing:.05em;color:#58675a}
+.brigade-local .fx-brand{display:flex;align-items:center;gap:14px}
+.brigade-local .fx-brand img{width:56px;height:64px;object-fit:contain;flex:none}
+.brigade-local :is(.nav,.fx-nav) a{font-size:13px;color:var(--local-ink);text-decoration:none}
+.brigade-local .ed-toolbar{background:#eef1eb;border-color:var(--local-rule);padding-block:10px;color:#455b48}
+.brigade-local .ed-toolbar .ed-details summary{border:1px solid #879b85;background:white;border-radius:3px}
+.brigade-local :is(.hero,.fx-intro){background:linear-gradient(105deg,#e8ece4 0%,#f8f9f5 75%)!important;color:var(--local-ink)!important;border-bottom:1px solid var(--local-rule);padding:0}
+.brigade-local .hero:before{display:none}
+.brigade-local .hero-inner,.brigade-local.ed-sub.ed-directory .hero-inner{min-height:0!important;padding:clamp(32px,5vw,64px) 0!important;grid-template-columns:minmax(0,1fr) minmax(80px,135px);gap:32px}
+.brigade-local :is(.hero h1,.fx-intro h1){color:var(--local-ink)!important;font-size:clamp(30px,4.2vw,52px)!important;line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;overflow-wrap:anywhere}
+.brigade-local :is(.hero .eyebrow,.fx-eyebrow){color:#55644c!important;font-size:11px;letter-spacing:.13em}
+.brigade-local :is(.hero p.sub,.fx-intro p){color:#4a5c4c!important;font-size:15px;line-height:1.6;max-width:720px}
+.brigade-local .hero img,.brigade-local.ed-sub.ed-directory .hero img{width:100%!important;height:auto!important;max-height:145px;object-fit:contain;filter:none;position:static!important;opacity:1!important}
+.brigade-local .fx-intro>.fx-wrap{padding:clamp(32px,5vw,60px) 0}
+.brigade-local :is(.section,.fx-section){padding:32px 0!important}
+.brigade-local :is(.section h2,.fx-section h2){font-size:clamp(23px,3vw,31px);color:var(--local-ink);margin:0 0 18px;padding:0 0 12px;border-bottom:2px solid var(--local-accent);letter-spacing:-.025em}
+.brigade-local .unit-group,.brigade-local.ed-sub.ed-directory .unit-group{border:1px solid var(--local-rule);background:white;padding:10px 24px;margin:0 0 20px;box-shadow:none}
+.brigade-local .unit-list{display:block;list-style:none;padding:0;margin:0}
+.brigade-local .unit-list li{padding:15px 0;border-bottom:1px solid var(--local-rule);line-height:1.6}
+.brigade-local .unit-list li:last-child{border:0}
+.brigade-local .unit-list b{color:var(--local-ink)}
+.brigade-local .fx-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.brigade-local .fx-card-unit,.brigade-local.ed-sub.ed-field .fx-card-unit{background:white;border:1px solid var(--local-rule);border-left:3px solid var(--local-accent);border-radius:0;padding:20px;min-height:140px;box-shadow:none;text-decoration:none}
+.brigade-local .fx-card-unit:hover{background:#eef3ec}
+.brigade-local :is(.footer,.fx-footer){background:#e9ede6;color:#35483a;border-top:1px solid var(--local-rule);padding:22px 0}
+.brigade-local .fx-return{margin-top:0}
+.brigade-local :is(.legal,.fx-legal){font-size:12px;color:#526454}
+.brigade-local :is(a,summary,button):focus-visible{outline:3px solid #967329;outline-offset:3px}
+@media(max-width:700px){.brigade-local .wrap,.brigade-local .fx-wrap{width:calc(100% - 32px)}.brigade-local :is(.mast-inner,.fx-head-inner){flex-wrap:wrap;gap:8px;padding:15px 0}.brigade-local :is(.nav,.fx-nav){gap:0 16px}.brigade-local .hero-inner,.brigade-local.ed-sub.ed-directory .hero-inner{grid-template-columns:minmax(0,1fr) 64px;gap:14px}.brigade-local .unit-group,.brigade-local.ed-sub.ed-directory .unit-group{padding:8px 14px}.brigade-local .ed-toolbar{gap:8px}.brigade-local .ed-actions{margin-left:auto}}
+@media(max-width:390px){.brigade-local .hero-inner,.brigade-local.ed-sub.ed-directory .hero-inner{grid-template-columns:1fr}.brigade-local .hero img,.brigade-local.ed-sub.ed-directory .hero img{width:64px!important;height:72px!important;grid-row:1}.brigade-local .fx-brand img{width:42px;height:52px}}
