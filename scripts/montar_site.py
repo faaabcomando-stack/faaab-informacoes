@@ -151,6 +151,77 @@ def audit_rank_output():
     # Broken tab structure, however, blocks deployment above.
 
 
+
+# SEO is generated only for the final public artifact, never from private files.
+SITE_URL = "https://faaabcomando-stack.github.io/faaab-informacoes/"
+INDEX_ROOT = {"index.html", "hierarquia.html", "patente.html", "publicacoes.html",
+              "creditos.html", "privacidade.html", "termos.html"}
+INDEX_DIRS = {"acervo", "aeronautica", "bombeiros", "chec", "diretorias", "ensino",
+              "escolas", "esg", "exercito", "governo", "marinha", "ministerio-defesa",
+              "policia-militar", "patentes"}
+def prepare_search_index(dest=DEST):
+    from html.parser import HTMLParser
+    from urllib.parse import quote
+    from html import escape
+    import xml.etree.ElementTree as ET
+    class Head(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.noindex = False
+            self.canonical = []
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "meta" and a.get("name", "").lower() in {"robots", "googlebot", "bingbot"}:
+                if any(x.strip().lower() in {"noindex", "none"} for x in a.get("content", "").split(",")):
+                    self.noindex = True
+            if tag == "link" and "canonical" in a.get("rel", "").lower().split():
+                self.canonical.append(a.get("href", ""))
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", ns)
+    urlset = ET.Element("{" + ns + "}urlset")
+    locations = set()
+    for path in sorted(dest.rglob("*.html")):
+        rel = path.relative_to(dest)
+        page = path.read_text(encoding="utf-8")
+        head = Head()
+        head.feed(page)
+        allowed = (len(rel.parts) == 1 and rel.name in INDEX_ROOT) or (len(rel.parts) > 1 and rel.parts[0] in INDEX_DIRS)
+        if not allowed or head.noindex:
+            if not head.noindex:
+                page, count = re.subn(r"</head\s*>", '<meta name="robots" content="noindex, follow"></head>', page, count=1, flags=re.I)
+                if count != 1:
+                    raise RuntimeError(f"Cabeçalho ausente: {rel}")
+                path.write_text(page, encoding="utf-8")
+            continue
+        urlpath = rel.as_posix()
+        if rel.name == "index.html":
+            urlpath = urlpath[:-len("index.html")]
+        url = SITE_URL + quote(urlpath, safe="/-._~")
+        # Keep explicitly declared canonicals; exclude aliases instead of listing duplicates.
+        if head.canonical:
+            if len(head.canonical) != 1 or head.canonical[0] != url:
+                if head.canonical == [SITE_URL + quote(rel.as_posix(), safe="/-._~")] and rel.name == "index.html":
+                    url = head.canonical[0]
+                else:
+                    print(f"SEO: canonical alternativo excluído do sitemap: {rel}")
+                    continue
+        else:
+            page, count = re.subn(r"</head\s*>", lambda _: '<link rel="canonical" href="' + escape(url, quote=True) + '"></head>', page, count=1, flags=re.I)
+            if count != 1:
+                raise RuntimeError(f"Cabeçalho ausente: {rel}")
+            path.write_text(page, encoding="utf-8")
+        if url in locations:
+            raise RuntimeError("URL SEO duplicada: " + url)
+        locations.add(url)
+        ET.SubElement(ET.SubElement(urlset, "{" + ns + "}url"), "{" + ns + "}loc").text = url
+    if SITE_URL not in locations and SITE_URL + "index.html" not in locations:
+        raise RuntimeError("Página inicial ausente do sitemap")
+    ET.indent(urlset, space="  ")
+    ET.ElementTree(urlset).write(dest / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    print(f"SEO: {len(locations)} URLs públicas no sitemap.")
+    return len(locations)
+
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -209,6 +280,7 @@ def build():
         page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
     audit_rank_output()
+    prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
 
