@@ -46,7 +46,9 @@ def probe(url, base, family=None, conditional=None):
             if line.startswith('HTTP/'): fields={}
             elif ':' in line:
                 k,v=line.split(':',1);fields[k.lower()]=v.strip()
-        data=body.read_bytes()
+        if not body.exists() and int(status) not in (204,304):
+            return {'status':int(status),'error':'curl não produziu arquivo de resposta'}
+        data=body.read_bytes() if body.exists() else b''
         return {'status':int(status),'ip':ip,'http_version':version,'tls_verify':int(tls),'headers':{k:fields.get(k) for k in ('etag','last-modified','content-type','content-encoding','cache-control','age','vary','location')},'sha256':hashlib.sha256(data).hexdigest(),'body':data}
 
 
