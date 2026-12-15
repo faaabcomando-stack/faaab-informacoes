@@ -272,6 +272,72 @@ def clean_repeated_identity(dest=DEST):
         if page != original:
             path.write_text(page, encoding="utf-8")
 
+
+def editorial_cleanup(dest=DEST):
+    """Apply a conservative editorial pass to published pages, preserving structure."""
+    import json
+    from html.parser import HTMLParser
+    from collections import Counter
+    excluded = {"privacidade.html", "termos.html", "roblox-connect.html"}
+    replacements = {
+        "FAAAB · Portal de serviços": "Portal de serviços",
+        "Nenhuma miniatura de farda foi inventada.": "",
+        "Espaço para notícias futuras": "Arquivo de notícias",
+        "Nenhum ato publicado até o momento.": "Nenhum ato publicado.",
+        "Portal civil · Organização e publicações": "Organização e publicações",
+        "Comunicação institucional": "Comunicação",
+        "Conheça a Força Terrestre": "Força Terrestre",
+        "Portal da simulação FAAAB": "Portal da FAAAB",
+        "portal da simulação FAAAB": "portal da FAAAB",
+        "Miniatura em preparação": "Imagem pendente",
+        "Referência ainda não cadastrada": "Referência pendente",
+    }
+    # Text-only replacements outside markup, scripts, styles and preformatted blocks.
+    token_pattern = re.compile(r'<!--.*?-->|<(script|style|pre|code|textarea)\b[^>]*>.*?</\1\s*>|<[^>]+>|[^<]+', re.I | re.S)
+    class Links(HTMLParser):
+        def __init__(self, source):
+            super().__init__()
+            self.refs=Counter()
+            self.feed(source)
+        def handle_starttag(self, tag, attrs):
+            for key,value in attrs:
+                if key in {"href","src","id"} and value:
+                    self.refs[(tag,key,value)]+=1
+    report={"pages":0,"text_changes":0,"excluded":[],"by_area":{}}
+    for p in sorted(dest.rglob("*.html")):
+        rel=p.relative_to(dest)
+        if rel.as_posix() in excluded:
+            report["excluded"].append(rel.as_posix())
+            continue
+        old=p.read_text(encoding="utf-8")
+        changes=[0]
+        def edit(match):
+            t=match.group()
+            if t.startswith("<"): return t
+            for before,after in replacements.items():
+                n=t.count(before)
+                if n:
+                    t=t.replace(before,after)
+                    changes[0]+=n
+            return t
+        page=token_pattern.sub(edit,old)
+        # Ensure the text pass did not alter any existing links, images or IDs.
+        if Links(old).refs != Links(page).refs:
+            raise RuntimeError(f"Limpeza modificou referências: {rel}")
+        prefix="../"*(len(rel.parts)-1)
+        sheet=prefix+"assets/editorial-clean.css?v=1"
+        if "editorial-clean.css" not in page:
+            page,n=re.subn(r"</head\s*>",lambda _: '<link rel="stylesheet" href="'+sheet+'">\n</head>',page,count=1,flags=re.I)
+            if n!=1: raise RuntimeError(f"Sem head: {rel}")
+        p.write_text(page,encoding="utf-8")
+        area=rel.parts[0] if len(rel.parts)>1 else "raiz"
+        report["by_area"][area]=report["by_area"].get(area,0)+1
+        report["pages"]+=1
+        report["text_changes"]+=changes[0]
+    (ROOT/"editorial-clean-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("EDITORIAL_CLEAN "+json.dumps(report,ensure_ascii=False))
+
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -331,6 +397,7 @@ def build():
         path.write_text(page, encoding="utf-8")
     audit_rank_output()
     clean_repeated_identity()
+    editorial_cleanup()
     prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
