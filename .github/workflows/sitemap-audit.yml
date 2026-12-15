@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,9 +21,17 @@ jobs:
           python-version: '3.12'
       - name: Testes do simulador
         working-directory: scripts/brasilscript_sitemap
-        run: python -m unittest -v test_sitemap.py
+        run: python -m unittest -v test_sitemap.py test_full_audit.py
       - name: Auditoria pública XML e TXT
         run: |
           BASE=https://faaabcomando-stack.github.io/faaab-informacoes/
           python scripts/brasilscript_sitemap/sitemap.py --base "$BASE" --sitemap "${BASE}sitemap.xml" --sample 10 --out audit-xml.json
           python scripts/brasilscript_sitemap/sitemap.py --base "$BASE" --sitemap "${BASE}sitemap.txt" --sample 10 --out audit-txt.json
+      - name: Auditoria independente completa
+        run: python scripts/brasilscript_sitemap/full_audit.py --base https://faaabcomando-stack.github.io/faaab-informacoes/ --out audit-full.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sitemap-diagnostics
+          path: audit-*.json
+          retention-days: 7
