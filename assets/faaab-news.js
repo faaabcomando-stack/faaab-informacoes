@@ -30,14 +30,21 @@ fetch(source,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catálogo indisp
  if(!Array.isArray(items))throw Error('Catálogo inválido');
  const news=items.filter(valid).sort((a,b)=>b.data.localeCompare(a.data));
  if(central){
-   if(!news.length)return; // preserva os três espaços e o carrossel vazios
+   const more=document.querySelector('.publication-carousel-section');
+   if(!news.length){
+     central.hidden=true;
+     if(more)more.hidden=true;
+     const empty=document.createElement('p');empty.className='publication-empty-note';empty.textContent='Ainda não há publicações cadastradas.';central.before(empty);
+     return;
+   }
    const slots=[...central.querySelectorAll('.publication-slot')];
+   slots.forEach((slot,i)=>{if(i>=news.length)slot.hidden=true;});
    news.slice(0,3).forEach((n,i)=>{
      if(!slots[i])return;
      const slot=slots[i];slot.removeAttribute('role');slot.removeAttribute('aria-label');slot.replaceChildren(item(n,'fx-story-feature'));
    });
    const rest=news.slice(3);
-   if(!rest.length)return;
+   if(!rest.length){if(more)more.hidden=true;return;}
    const carousel=document.querySelector('.publication-carousel');
    const win=carousel?.querySelector('.publication-carousel-window');
    const prev=carousel?.querySelector('.publication-carousel-previous');
