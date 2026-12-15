@@ -1,0 +1,29 @@
+name: BrasilScript - auditoria de sitemaps
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sitemap-audit.yml'
+      - 'scripts/brasilscript_sitemap/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes do simulador
+        working-directory: scripts/brasilscript_sitemap
+        run: python -m unittest -v test_sitemap.py
+      - name: Auditoria pública XML e TXT
+        run: |
+          BASE=https://faaabcomando-stack.github.io/faaab-informacoes/
+          python scripts/brasilscript_sitemap/sitemap.py --base "$BASE" --sitemap "${BASE}sitemap.xml" --sample 10 --out audit-xml.json
+          python scripts/brasilscript_sitemap/sitemap.py --base "$BASE" --sitemap "${BASE}sitemap.txt" --sample 10 --out audit-txt.json
