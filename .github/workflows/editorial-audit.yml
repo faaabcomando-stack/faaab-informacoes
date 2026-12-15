@@ -1,0 +1,31 @@
+name: BrasilScript - varredura editorial
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/editorial-audit.yml'
+      - 'scripts/brasilscript_editorial/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Analisar HTML publicado
+        run: |
+          python -m py_compile scripts/brasilscript_editorial/audit.py
+          python scripts/brasilscript_editorial/audit.py --out editorial-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-audit
+          path: editorial-audit.json
+          retention-days: 30
