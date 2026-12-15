@@ -5,7 +5,7 @@ h1,h2,h3{letter-spacing:normal!important}
 body :is(h1,h2,h3){text-wrap:pretty}
 body :is(.ed-kicker,.v3-label,.fx-eyebrow,.news-label,.publication-eyebrow,.eyebrow,.fx-stage,.fx-unit-code,.visual-kicker){letter-spacing:.025em!important;text-transform:none!important;font-weight:600!important}
 body :is(.header,.ed-pop,.fx-card,.fx-news-card,.news-card,.hier-group,.comando-central,.comando-institucional .quadro-comando,.quadro-ocupante,.rank-masthead,.rank-tab-panel,.unit-group,.department,.school-entry,.rank-panel,.rank-uniform,.publication-slot,.publication-carousel,.fx-uniform,.fx-empty,.fx-filters,.a-news){box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
-body :is(.texture,.visual-watermark,.news-card-media::before,.small-news::after){display:none!important}
+body :is(.texture,.visual-watermark),body .news-card-media::before,body .small-news::after{display:none!important}
 body :is(.fx-card,.news-card,.campaign-circle,.hier-orb,.rank-list a,.a-divisions a,.fx-news-card):hover{transform:none!important;box-shadow:none!important}
 body :is(.fx-tag,.fx-stage){border-radius:0!important}
 body :is(.ed-pop,.fx-empty,.fx-filters){border-style:solid}
