@@ -338,6 +338,50 @@ def editorial_cleanup(dest=DEST):
     print("EDITORIAL_CLEAN "+json.dumps(report,ensure_ascii=False))
 
 
+
+def refine_rank_text(dest=DEST):
+    """Consolidate common rules without inventing rank-specific requirements."""
+    common = [
+        'CDP concluída autoriza o próximo curso/treinamento ou exame; não gera promoção automática. Cargo de comando, lotação e qualificação são independentes da patente. A sequência não substitui requisitos de seleção, avaliação e autorização.',
+        'CDP concluída autoriza o próximo curso/treinamento ou exame; não gera promoção automática. Cargo de comando, lotação e qualificação são independentes da patente.',
+        'Posição na sequência não significa direito automático à promoção ou ingresso.',
+    ]
+    index=dest/"patentes/index.html"
+    page=index.read_text(encoding="utf-8")
+    rules=('<section class="panel" id="regras-comuns"><h2>Regras comuns de carreira</h2>'
+           '<p>'+common[0]+'</p><p>'+common[2]+'</p></section>')
+    if 'id="regras-comuns"' not in page:
+        page=page.replace('</main>',rules+'</main>',1)
+        index.write_text(page,encoding="utf-8")
+    changes=0; pages=0
+    for path in sorted((dest/"patentes").glob("*/*.html")):
+        old=path.read_text(encoding="utf-8"); new=old
+        for i,s in enumerate(common):
+            # Replace exact general statements, leaving rank-specific text and sources intact.
+            replacement='<p>Consulte as <a href="../index.html#regras-comuns">regras comuns de carreira</a>.</p>' if i==1 else ''
+            new,n=re.subn(r'<p(?: class="notice")?>'+re.escape(s)+r'</p>',lambda _:replacement,new)
+            changes+=n
+        new,n=re.subn(r'(<p>)(Não foi localizado nesta fonte ato numerado, data de criação individual ou autoridade signatária\. Nenhum número de decisão é atribuído sem documento correspondente\.)(</p>)',r'\1Ato numerado, data de criação e autoridade signatária: não localizados na fonte consultada.\3',new)
+        changes+=n
+        new,n=re.subn(r'Não há matriz individual de permissões aprovada no catálogo lido\. O cargo não autoriza automaticamente promoção de terceiros, instrução, acesso a canais privados ou administração de grupos\.', 'Permissões individuais: sem matriz aprovada no catálogo consultado. Promoções, instrução, acesso privado e administração de grupos não são automáticos.',new)
+        changes+=n
+        new,n=re.subn(r'(\d+) dia\(s\)',lambda m:m.group(1)+(' dia' if m.group(1)=='1' else ' dias'),new)
+        changes+=n
+        # Remove only verbatim, link-free paragraphs repeated within the same article.
+        seen=set()
+        def dedup(m):
+            nonlocal changes
+            t=m.group()
+            if '<' in m.group(1) or len(m.group(1))<65:return t
+            if t in seen:
+                changes+=1
+                return ''
+            seen.add(t);return t
+        new=re.sub(r'<p>([^<]+)</p>',dedup,new)
+        if new!=old:
+            path.write_text(new,encoding="utf-8");pages+=1
+    print(f"RANK_EDITORIAL pages={pages} changes={changes}")
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -395,6 +439,7 @@ def build():
         page = re.sub(r'(<body[^>]*>)', r'\1<a class="skip" href="#conteudo">Ir para o conteúdo</a>', page, count=1)
         page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
+    refine_rank_text()
     audit_rank_output()
     clean_repeated_identity()
     editorial_cleanup()
