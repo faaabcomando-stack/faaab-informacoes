@@ -1,0 +1,42 @@
+/* FAAAB — acabamento editorial comum. As cores e composições de cada instituição permanecem próprias. */
+html{scroll-behavior:auto}
+body:not(.rank-article):not(.rank-index){font-family:Arial,Helvetica,sans-serif}
+h1,h2,h3{letter-spacing:normal!important}
+body :is(h1,h2,h3){text-wrap:pretty}
+body :is(.ed-kicker,.v3-label,.fx-eyebrow,.news-label,.publication-eyebrow,.eyebrow,.fx-stage,.fx-unit-code,.visual-kicker){letter-spacing:.025em!important;text-transform:none!important;font-weight:600!important}
+body :is(.header,.ed-pop,.fx-card,.fx-news-card,.news-card,.hier-group,.comando-central,.comando-institucional .quadro-comando,.quadro-ocupante,.rank-masthead,.rank-tab-panel,.unit-group,.department,.school-entry,.rank-panel,.rank-uniform,.publication-slot,.publication-carousel,.fx-uniform,.fx-empty,.fx-filters,.a-news){box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+body :is(.texture,.visual-watermark,.news-card-media::before,.small-news::after){display:none!important}
+body :is(.fx-card,.news-card,.campaign-circle,.hier-orb,.rank-list a,.a-divisions a,.fx-news-card):hover{transform:none!important;box-shadow:none!important}
+body :is(.fx-tag,.fx-stage){border-radius:0!important}
+body :is(.ed-pop,.fx-empty,.fx-filters){border-style:solid}
+body .fx-page{line-height:1.55}
+body.fx-page .fx-intro{padding:26px 0}
+body.fx-page .fx-section{padding:28px 0}
+body.fx-page .fx-intro h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,40px)}
+body.fx-page .fx-section h2{font:700 clamp(20px,3vw,26px)/1.25 Georgia,serif;border-bottom:1px solid var(--fx-line)}
+body.fx-page .fx-grid{gap:0 28px}
+body.fx-page .fx-card-unit{min-height:0;gap:5px;padding:14px 0;border:0;border-bottom:1px solid var(--fx-line);background:transparent;grid-template-rows:auto auto auto}
+body.fx-page .fx-card-unit strong{font-size:16px}
+body.fx-page .fx-card-unit:hover{background:#eef1ed}
+body.fx-page .fx-uniform-view{aspect-ratio:auto;min-height:95px;background:#f5f6f3;border-style:solid}
+body .fx-portrait::after{display:none}
+body .fx-portrait::before{background:var(--fx-ink,#244538)}
+body.ed .v3-title,body.ed .g-mast h1,body.ed .f-cover h1{font-size:clamp(30px,4.5vw,48px);line-height:1.15}
+body.ed .a-feature h1,body.ed .n-stage h1{font-size:clamp(28px,4vw,44px);line-height:1.16}
+body.ed .f-grid a{min-height:0}
+body.ed .v3-list a{padding-block:10px}
+body.hierarquia-comandos.hierarquia-capa,body.hierarquia-comandos.hierarquia-capa[data-hier-force]{background:#16211e!important}
+body.hierarquia-capa .hier-intro h1{font-family:Georgia,serif;text-shadow:none;font-size:clamp(30px,4vw,42px)}
+body.hierarquia-capa .hier-intro p,body.hierarquia-capa .hier-selected-heading h2{ text-shadow:none}
+body .quadro-comando{min-height:clamp(340px,38vw,470px)}
+body .quadro-titulo h2,body .quadro-comando:is([data-force="pm"],[data-force="cbm"]) h2{font:400 clamp(33px,4.7vw,64px)/1.1 Georgia,serif;text-shadow:none}
+body .quadro-titulo h2 em{font-style:normal}
+body .quadro-retrato img{filter:none}
+body .quadro-ocupante{background:#152321}
+body .comando-forca[aria-current="page"]{background:#293832;box-shadow:inset 0 2px var(--forca-destaque)}
+body.rank-article h1,body.rank-index h1{font-family:Georgia,serif;font-size:clamp(31px,4.5vw,48px);line-height:1.18}
+body.rank-article .panel h2::before{content:none}
+body.rank-article .panel h2{font-family:Georgia,serif}
+body :is(.fx-page,.rank-article,.rank-index,.ed) main p{max-width:85ch}
+body [hidden]{display:none!important}
+@media(max-width:760px){body .quadro-comando{min-height:clamp(355px,105vw,480px)}body .quadro-titulo h2,body .quadro-comando:is([data-force="pm"],[data-force="cbm"]) h2{font-size:clamp(30px,8vw,46px)}body.fx-page .fx-grid{gap:0 18px}body.fx-page .fx-section{padding:23px 0}}
