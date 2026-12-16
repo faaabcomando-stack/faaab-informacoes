@@ -2,7 +2,7 @@
 import re,json
 RULES={
 "exercito/batalhoes/guarda-presidencial/index.html":[
-('Unidade de guarda e cerimonial militar, apresentada na FAAAB como organização vinculada ao Comando Militar do Planalto, fora das divisões de Exército.','Unidade de guarda e cerimonial vinculada ao Comando Militar do Planalto na FAAAB.'),
+('Unidade de guarda e cerimonial militar, apresentada na FAAAB como organização vinculada ao Comando Militar do Planalto, fora das divisões de Exército.','BGP — Batalhão Duque de Caxias. Unidade de guarda e cerimonial vinculada ao Comando Militar do Planalto na FAAAB.'),
 ('Esta é uma representação institucional no projeto FAAAB; regras, cargos e treinamentos próprios do jogo serão definidos pela administração.','Regras, cargos e treinamentos próprios da FAAAB: ainda não definidos.'),
 ],
 "exercito/batalhoes/policia-exercito/index.html":[
@@ -56,7 +56,7 @@ RULES={
 "exercito/regimentos/carros-de-combate/index.html":[
 ('<p>Regimento cadastrado na Brigada de Cavalaria Blindada da FAAAB.</p>',''),
 ('Na organização atual do jogo, o RCC integra a Brigada de Cavalaria Blindada, que pertence à 5ª Divisão de Exército. Esta é a relação exibida nos sites da FAAAB.','O RCC integra a Brigada de Cavalaria Blindada, subordinada à 5ª Divisão de Exército da FAAAB.'),
-('As subunidades, patentes e requisitos específicos do regimento serão informados quando forem definidos pela administração. Nenhum equipamento ou quantitativo foi presumido.','Subunidades, patentes, requisitos, equipamentos e efetivo: sem definição registrada.'),
+('As subunidades, patentes e requisitos específicos do regimento serão informados quando forem definidos pela administração. Nenhum equipamento ou quantitativo foi presumido.','Subunidades, patentes, requisitos, equipamentos e efetivo: sem informação cadastrada.'),
 ('A insígnia específica desta unidade ainda não foi cadastrada; não foi usada nenhuma logo de outra organização.','Insígnia: não cadastrada.'),
 ],
 "exercito/regimentos/cavalaria-de-guardas/index.html":[
