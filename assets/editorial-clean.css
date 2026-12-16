@@ -105,3 +105,28 @@ body.brigade-local.fx-page .fx-section{padding:22px 0}
 body.brigade-local.fx-page .fx-intro .fx-wrap{padding-block:0}
 body.unit3 .u-top .ed-wrap{justify-content:flex-end}
 @media(max-width:640px){body.fx-director.ed-sub.ed-school .school-directory .school-entry{grid-template-columns:42px minmax(0,1fr)!important;gap:3px 12px}body.fx-director .school-directory .school-entry img{grid-row:span 3}body.fx-director .school-directory .school-entry :is(span,h3,p){grid-column:2}body.brigade-local.fx-page .fx-card-unit{grid-template-columns:1fr;gap:4px}}
+
+/* Lote 2 — unidades e comandos. Não altera os portais fora deste lote. */
+body.editorial-batch2 .u-top .ed-wrap{justify-content:flex-end}
+body.editorial-batch2 .u-branches{padding-top:0;gap:28px}
+body.editorial-batch2 .u-branches:before{display:none}
+body.editorial-batch2 .u-branch{border:0;padding:0;background:transparent}
+body.editorial-batch2 .u-org{padding-top:26px}
+body.editorial-batch2 .proposal-note{font-size:13px;font-weight:400;color:#5d655d}
+body.editorial-batch2 .unit-affiliation{margin:0;padding:12px 0}
+body.editorial-batch2 .fx-empty{border:0;background:transparent;padding:12px 0}
+body.editorial-batch2 .fx-grid-two{grid-template-columns:1fr;gap:0}
+body.editorial-batch2 .fx-card-unit{background:transparent!important;border:0!important;border-bottom:1px solid #cbd2ce!important;min-height:0!important;padding:12px 0!important}
+body.editorial-batch2 .hero-inner:not(:has(>img)),body.editorial-batch2 .cfn-lead-inner:not(:has(>img)){display:block!important}
+body.editorial-batch2 .hero-inner:not(:has(>img))>div,body.editorial-batch2 .cfn-lead-inner:not(:has(>img))>div{max-width:none}
+body.editorial-batch2 :is(.hero-inner,.bgp-hero .wrap,.eb-division-mast .wrap,.cfn-lead-inner){min-height:0!important;padding-block:24px!important}
+body.editorial-batch2 :is(.hero,.bgp-hero,.eb-division-mast,.cfn-lead){background:#f4f6f2!important;background-image:none!important;color:#263a30!important}
+body.editorial-batch2 :is(.hero,.bgp-hero,.eb-division-mast,.cfn-lead) :is(h1,p){color:#263a30!important;text-shadow:none!important}
+body.editorial-batch2 :is(.hero,.bgp-hero,.eb-division-mast,.cfn-lead) h1{font:700 clamp(26px,3.5vw,39px)/1.18 Georgia,serif!important;margin-block:8px 12px}
+body.editorial-batch2 :is(.hero,.bgp-hero,.eb-division-mast,.cfn-lead) ::before{box-shadow:none}
+body.editorial-batch2 .unit-group{border:0;background:transparent;padding-inline:0}
+body.editorial-batch2 .cmp-unit{min-height:0;padding:14px 0;border:0;border-bottom:1px solid #ccd7ca;background:transparent;box-shadow:none}
+body.editorial-batch2 .cfn-org{border:0;border-top:1px solid #bdc9c8;box-shadow:none;border-radius:0;background:transparent}
+body.editorial-batch2 :is(.footer,.fx-footer){background:#edf0eb!important;color:#283b32!important}
+body.editorial-batch2 :is(.footer,.fx-footer) :is(a,strong,.legal,.fx-legal){color:#283b32!important;opacity:1!important;text-shadow:none!important}
+@media(max-width:700px){body.editorial-batch2 .u-branches{gap:18px}body.editorial-batch2 .u-branch{padding-block:8px}body.editorial-batch2 .u-title{align-items:flex-start}}
