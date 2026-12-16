@@ -79,3 +79,9 @@ body.rescue3 .r-grid img{grid-row:span 2;float:none;width:42px;height:45px;margi
 body.rescue3 .r-grid strong{font-size:16px;margin:0}
 body.rescue3 .r-grid small{font-size:13px}
 @media(max-width:580px){body.air3 .f-missions dl{grid-template-columns:1fr}body.air3 .f-missions dt{border:0;padding-bottom:0}body.air3 .f-missions dd{padding-top:4px}}
+
+/* Barra auxiliar sem caminho de diretórios; conserva apenas a busca e os portais. */
+body .ed-toolbar{display:flex;justify-content:flex-end;min-height:0;padding-block:5px;background:transparent;border:0}
+body .ed-toolbar .ed-actions{margin-inline-start:auto}
+body .ed-toolbar:empty{display:none}
+body .ed-route,body .fx-breadcrumb,body .crumb,body .breadcrumb,body .breadcrumbs{display:none!important}
