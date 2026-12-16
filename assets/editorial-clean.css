@@ -130,3 +130,9 @@ body.editorial-batch2 .cfn-org{border:0;border-top:1px solid #bdc9c8;box-shadow:
 body.editorial-batch2 :is(.footer,.fx-footer){background:#edf0eb!important;color:#283b32!important}
 body.editorial-batch2 :is(.footer,.fx-footer) :is(a,strong,.legal,.fx-legal){color:#283b32!important;opacity:1!important;text-shadow:none!important}
 @media(max-width:700px){body.editorial-batch2 .u-branches{gap:18px}body.editorial-batch2 .u-branch{padding-block:8px}body.editorial-batch2 .u-title{align-items:flex-start}}
+
+/* CFN conserva sua identidade naval, distinta das páginas do Exército. */
+body.editorial-batch2.ed-cfn .cfn-lead{background:#f4f7f8!important;color:#193e57!important;padding:16px 0!important}
+body.editorial-batch2.ed-cfn .cfn-lead :is(h1,p){color:#193e57!important}
+body.editorial-batch2.bgp-site .bgp-hero{padding:12px 0!important}
+body.editorial-batch2 .bgp-main{padding-block:25px 38px!important}
