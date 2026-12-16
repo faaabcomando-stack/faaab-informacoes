@@ -325,7 +325,7 @@ def editorial_cleanup(dest=DEST):
         if Links(old).refs != Links(page).refs:
             raise RuntimeError(f"Limpeza modificou referências: {rel}")
         prefix="../"*(len(rel.parts)-1)
-        sheet=prefix+"assets/editorial-clean.css?v=6"
+        sheet=prefix+"assets/editorial-clean.css?v=7"
         if "editorial-clean.css" not in page:
             page,n=re.subn(r"</head\s*>",lambda _: '<link rel="stylesheet" href="'+sheet+'">\n</head>',page,count=1,flags=re.I)
             if n!=1: raise RuntimeError(f"Sem head: {rel}")
@@ -552,6 +552,8 @@ def build():
     remove_folder_navigation()
     from refine_twenty import refine_twenty
     refine_twenty(DEST)
+    from refine_batch2 import refine_batch2
+    refine_batch2(DEST)
     prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
