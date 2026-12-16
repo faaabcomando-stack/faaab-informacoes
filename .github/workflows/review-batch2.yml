@@ -2,7 +2,7 @@ name: BrasilScript - revisão editorial lote 2
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/review-batch2.yml', 'scripts/brasilscript_editorial/review_batch2.py', 'scripts/refine_batch2.py']
+    paths: ['.github/workflows/review-batch2.yml', 'scripts/brasilscript_editorial/review_batch2.py', 'scripts/refine_batch2.py', 'assets/editorial-clean.css']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +31,4 @@ jobs:
           name: batch2-page-review
           path: review-batch2/
           retention-days: 30
+# Revisão final: estados e navegação após inspeção de capturas.
