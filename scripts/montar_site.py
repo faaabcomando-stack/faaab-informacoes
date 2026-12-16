@@ -430,6 +430,63 @@ def refine_school_and_unit_pages(dest=DEST):
 
 
 
+
+def remove_folder_navigation(dest=DEST):
+    """Remove breadcrumb bars and local jumps from institutional menus, not contents."""
+    from html.parser import HTMLParser
+    import json
+    classes={"ed-route","fx-breadcrumb","crumb","breadcrumb","breadcrumbs","rank-topnav"}
+    menu_classes={"nav","fx-nav","v3-nav"}
+    void=set("area base br col embed hr img input link meta param source track wbr".split())
+    excluded={"privacidade.html","termos.html","roblox-connect.html"}
+    class Cleaner(HTMLParser):
+        def __init__(self,source):
+            super().__init__(convert_charrefs=False)
+            self.source=source
+            self.lines=[0]
+            for m in re.finditer("\n",source):self.lines.append(m.end())
+            self.stack=[];self.ranges=[];self.feed(source);self.close()
+        def offset(self):
+            line,col=self.getpos();return self.lines[line-1]+col
+        def handle_starttag(self,tag,attrs):
+            if tag in void:return
+            a=dict(attrs);cs=set(a.get("class","").split())
+            menu=tag=="nav" and bool(cs & menu_classes)
+            # Only main navigation. Tabs, document contents, skip links and search stay.
+            mark=bool(cs & classes) and tag in {"nav","div","p","ol","ul"}
+            if tag=="a" and a.get("href","").startswith("#") and any(x[2] for x in self.stack):
+                mark=True
+            self.stack.append((tag,self.offset(),menu,mark))
+        def handle_endtag(self,tag):
+            for i in range(len(self.stack)-1,-1,-1):
+                if self.stack[i][0]!=tag:continue
+                _,start,_,mark=self.stack[i]
+                if mark:
+                    end=self.source.find(">",self.offset())
+                    if end>=0:self.ranges.append((start,end+1))
+                self.stack=self.stack[:i]
+                break
+        def cleaned(self):
+            spans=[]
+            for a,b in sorted(self.ranges):
+                if spans and a<=spans[-1][1]:
+                    spans[-1]=(spans[-1][0],max(b,spans[-1][1]))
+                else:spans.append((a,b))
+            result=self.source
+            for a,b in reversed(spans):result=result[:a]+result[b:]
+            return result,len(spans)
+    count=0;removed=0;examples=[]
+    for path in sorted(dest.rglob("*.html")):
+        rel=path.relative_to(dest).as_posix()
+        if rel in excluded:continue
+        old=path.read_text(encoding="utf-8")
+        new,n=Cleaner(old).cleaned()
+        if n:
+            path.write_text(new,encoding="utf-8");count+=1;removed+=n
+            if len(examples)<12:examples.append(rel)
+    print("NAVIGATION_CLEAN "+json.dumps({"pages":count,"removed":removed,"examples":examples},ensure_ascii=False))
+
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -492,6 +549,7 @@ def build():
     audit_rank_output()
     clean_repeated_identity()
     editorial_cleanup()
+    remove_folder_navigation()
     prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
