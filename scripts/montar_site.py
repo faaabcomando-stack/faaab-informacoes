@@ -325,7 +325,7 @@ def editorial_cleanup(dest=DEST):
         if Links(old).refs != Links(page).refs:
             raise RuntimeError(f"Limpeza modificou referências: {rel}")
         prefix="../"*(len(rel.parts)-1)
-        sheet=prefix+"assets/editorial-clean.css?v=4"
+        sheet=prefix+"assets/editorial-clean.css?v=5"
         if "editorial-clean.css" not in page:
             page,n=re.subn(r"</head\s*>",lambda _: '<link rel="stylesheet" href="'+sheet+'">\n</head>',page,count=1,flags=re.I)
             if n!=1: raise RuntimeError(f"Sem head: {rel}")
@@ -435,7 +435,7 @@ def remove_folder_navigation(dest=DEST):
     """Remove breadcrumb bars and local jumps from institutional menus, not contents."""
     from html.parser import HTMLParser
     import json
-    classes={"ed-route","fx-breadcrumb","crumb","breadcrumb","breadcrumbs","rank-topnav"}
+    classes={"ed-route","fx-breadcrumb","crumb","breadcrumb","breadcrumbs"}
     menu_classes={"nav","fx-nav","v3-nav"}
     void=set("area base br col embed hr img input link meta param source track wbr".split())
     excluded={"privacidade.html","termos.html","roblox-connect.html"}
