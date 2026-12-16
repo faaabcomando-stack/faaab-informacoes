@@ -105,6 +105,26 @@ def refine_twenty(dest):
             s=s.replace('<div class="fx-grid fx-grid-two"><article class="fx-card fx-card-unit"><span class="fx-unit-code">BIS</span><strong>Batalhão de Infantaria de Selva</strong><span class="fx-unit-parent"><b>Vínculo superior:</b> Brigada de Infantaria de Selva</span></article><div class="fx-empty">','<div class="unit-reference"><p><b>Vínculo superior:</b> Brigada de Infantaria de Selva (BIS).</p><div>')
             # BIS names the battalion, not the brigade.
             s=s.replace('Brigada de Infantaria de Selva (BIS).','Brigada de Infantaria de Selva.')
+        # Findings from the actual desktop/mobile screenshots, not just counters.
+        if rel=="exercito/divisoes/1de/index.html":
+            s=re.sub(r'<span><a href="\.\./\.\./\.\./">FAAAB</a> / <a href="\.\./\.\./">Exército</a> / <a href="\./">1ª DE</a></span>','',s,count=1)
+            s=s.replace('Voltar à organização superior ↑','Exército Brasileiro')
+        if rel=="diretorias/decex/index.html":
+            s=s.replace('<p class="eyebrow">DECEx</p>','')
+            s=s.replace('<div class="schools-grid">','<div class="schools-grid school-directory">')
+            s=s.replace('<section class="section"><div class="wrap"><h2>Noticiário</h2><div class="empty"><p>Sem notícia.</p></div></div></section>','')
+        if rel in {"escolas/decex-03/index.html","escolas/direns-02/index.html","diretorias/decex/index.html","exercito/brigadas/montanha/index.html"}:
+            # The same crest is already in the institutional header.
+            s=re.sub(r'(<section class="hero[^"]*"><div class="wrap hero-inner"><div>[\s\S]*?</div>)<img [^>]*alt=""[^>]*>(</div></section>)',r'\1\2',s,count=1)
+            s=s.replace('class="hero-inner"','class="hero-inner"')
+        if rel=="exercito/brigadas/selva/index.html":
+            s=s.replace('<p>Unidades subordinadas à brigada.</p>','')
+            s=s.replace('<span class="fx-unit-parent"><b>Vínculo:</b> Brigada de Infantaria de Selva</span>','')
+            s=s.replace('<h2>Fardas e funções</h2>','<h2>Fardamento</h2>')
+        if rel=="exercito/brigadas/selva/unidades/bis/index.html":
+            s=s.replace('<p>Unidade da Brigada de Infantaria de Selva.</p>','')
+        if rel=="governo/index.html":
+            s=s.replace('<a href="noticias.html">Abrir arquivo de publicações</a>','<a href="noticias.html">Diário do Governo</a>')
         if s!=before:p.write_text(s,encoding="utf-8")
         report.append({"page":rel,"changes":sum(changes),"changed":s!=before})
     print("TWENTY_CLEAN "+json.dumps(report,ensure_ascii=False))
