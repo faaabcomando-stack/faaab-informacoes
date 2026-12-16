@@ -278,7 +278,7 @@ def editorial_cleanup(dest=DEST):
     import json
     from html.parser import HTMLParser
     from collections import Counter
-    excluded = {"privacidade.html", "termos.html", "roblox-connect.html"}
+    excluded = {"index.html", "privacidade.html", "termos.html", "roblox-connect.html"}
     replacements = {
         "FAAAB · Portal de serviços": "Portal de serviços",
         "Nenhuma miniatura de farda foi inventada.": "",
