@@ -550,6 +550,8 @@ def build():
     clean_repeated_identity()
     editorial_cleanup()
     remove_folder_navigation()
+    from refine_twenty import refine_twenty
+    refine_twenty(DEST)
     prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
