@@ -1,7 +1,7 @@
 """Compare 20 actual built pages, before and after targeted editorial edits."""
 import functools, http.server, json, threading, sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import montar_site as site
 import refine_twenty as target
@@ -57,15 +57,41 @@ with sync_playwright() as p:
                 page.wait_for_timeout(350)
                 result=page.evaluate(JS);result.update(page=rel,phase=phase,status=response.status if response else None,js_errors=errors)
                 page.screenshot(path=str(OUT/f"{phase}-{i+1:02d}.png"),animations="disabled",timeout=10000)
-                if rel=="index.html" and phase=="after":
+                if rel=="index.html" and phase in ("after","mobile"):
+                    if phase=="mobile":page.locator("[data-menu-toggle]").click(timeout=5000)
                     page.locator('nav[data-menu] a[href="publicacoes.html"]').click(timeout=5000)
                     page.wait_for_url("**/publicacoes.html",timeout=5000)
+                    expect(page.get_by_role("heading",name="Publicações",exact=True)).to_be_visible(timeout=5000)
                     result["publicacoes_click"]=page.url.endswith("/publicacoes.html")
+                if rel=="publicacoes.html" and phase in ("after","mobile"):
+                    expect(page.locator("#publication-status")).not_to_have_text("Consultando publicações.",timeout=5000)
+                    assert page.evaluate("getComputedStyle(document.body).backgroundImage")== "none", "fundo fotográfico indevido"
+                    result["publication_status"]=page.locator("#publication-status").inner_text()
             except Exception as e:result={"page":rel,"phase":phase,"error":str(e)[:300]}
             finally:page.close()
             rows.append(result)
             print("PAGE20 "+json.dumps(result,ensure_ascii=False),flush=True)
         ctx.close()
+    # Exercise empty/error/populated states in an isolated browser, never publish mock news.
+    ctx=browser.new_context(viewport={"width":1366,"height":900})
+    page=ctx.new_page()
+    pattern="**/assets/publicacoes-data.json"
+    fixture={"id":"teste-local","status":"publicado","data":"2026-12-15","forca":"eb","tipo":"comunicado","titulo":"Teste local — não publicado"}
+    def respond_fixture(route):
+        route.fulfill(status=200,content_type="application/json",body=json.dumps([fixture]))
+    page.route(pattern,respond_fixture)
+    page.goto(BASE+"publicacoes.html")
+    expect(page.locator("#publication-list a")).to_have_count(1,timeout=5000)
+    expect(page.locator("#publication-status")).to_have_text("1 publicação")
+    assert "id=teste-local" in page.locator("#publication-list a").get_attribute("href")
+    page.unroute(pattern,respond_fixture)
+    def respond_failure(route):
+        route.fulfill(status=503,body="unavailable")
+    page.route(pattern,respond_failure)
+    page.reload()
+    expect(page.locator("#publication-status")).to_have_text("Não foi possível carregar as publicações.",timeout=5000)
+    print("PUBLICATION_STATES_OK empty/list/error (local fixture only)",flush=True)
+    ctx.close()
     browser.close()
 server.shutdown()
 def summarize(phase):
