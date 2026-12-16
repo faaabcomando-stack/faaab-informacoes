@@ -101,6 +101,28 @@ def refine_batch2(dest):
             s=re.sub(r'<article class="fx-card fx-card-unit">.*?<span class="fx-unit-parent">(.*?)</span></article>',r'<p class="unit-affiliation">\1</p>',s,count=1,flags=re.S)
         if rel.endswith('3de/index.html') or rel.endswith('5de/index.html'):
             s=re.sub(r'<div class="u-root">[^<]*</div>','',s,count=1)
+        # A lone "Início" link on the current page is not a navigation menu.
+        parents={
+            "exercito/batalhoes/guarda-presidencial/index.html":("../../comandos/planalto/","CMP"),
+            "exercito/brigadas/pantanal/index.html":("../../divisoes/1de/","1ª DE"),
+            "exercito/brigadas/pantanal/unidades/17-b-fron/index.html":("../../","Brigada de Pantanal"),
+            "exercito/brigadas/selva/unidades/b-log-sl/index.html":("../../","Brigada de Selva"),
+            "exercito/comandos/planalto/index.html":("../../","Exército"),
+            "exercito/regimentos/carros-de-combate/index.html":("../../brigadas/cav-bld/","Brigada de Cavalaria Blindada"),
+            "exercito/regimentos/cavalaria-de-guardas/index.html":("../../comandos/planalto/","CMP"),
+            "exercito/tropas/caatinga/index.html":("../../divisoes/1de/","1ª DE"),
+        }
+        if rel in parents:
+            href,label=parents[rel]
+            s=re.sub(r'(<nav\b[^>]*>)\s*<a href="index\.html"(?: aria-current="page")?>Início</a>\s*(</nav>)',lambda m:m.group(1)+'<a href="'+href+'">'+label+'</a>'+m.group(2),s,count=1)
+        if rel.endswith("batalhoes/policia-exercito/index.html"):
+            s=s.replace('>Organização superior</a>','>1ª Divisão de Exército</a>',1)
+        elif rel.endswith("divisoes/3de/index.html") or rel.endswith("divisoes/5de/index.html"):
+            s=s.replace('>Organização superior</a>','>Exército Brasileiro</a>',1)
+        if rel.endswith("brigadas/cav-mec/index.html"):
+            s=s.replace('<p class="sub">Cavalaria mecanizada</p>','')
+        if rel.endswith("brigadas/inf-mec/index.html"):
+            s=s.replace('<p class="sub">Infantaria mecanizada</p>','')
         s=re.sub(r'<body class="([^"]+)"',r'<body class="\1 editorial-batch2"',s,count=1)
         if s==old:raise RuntimeError("Página sem revisão: "+rel)
         p.write_text(s,encoding="utf-8")
