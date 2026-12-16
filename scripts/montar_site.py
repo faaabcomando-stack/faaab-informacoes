@@ -446,7 +446,7 @@ def remove_folder_navigation(dest=DEST):
             self.lines=[0]
             for m in re.finditer("\n",source):self.lines.append(m.end())
             self.stack=[];self.ranges=[];self.feed(source);self.close()
-        def offset(self):
+        def source_position(self):
             line,col=self.getpos();return self.lines[line-1]+col
         def handle_starttag(self,tag,attrs):
             if tag in void:return
@@ -456,13 +456,13 @@ def remove_folder_navigation(dest=DEST):
             mark=bool(cs & classes) and tag in {"nav","div","p","ol","ul"}
             if tag=="a" and a.get("href","").startswith("#") and any(x[2] for x in self.stack):
                 mark=True
-            self.stack.append((tag,self.offset(),menu,mark))
+            self.stack.append((tag,self.source_position(),menu,mark))
         def handle_endtag(self,tag):
             for i in range(len(self.stack)-1,-1,-1):
                 if self.stack[i][0]!=tag:continue
                 _,start,_,mark=self.stack[i]
                 if mark:
-                    end=self.source.find(">",self.offset())
+                    end=self.source.find(">",self.source_position())
                     if end>=0:self.ranges.append((start,end+1))
                 self.stack=self.stack[:i]
                 break
