@@ -325,7 +325,7 @@ def editorial_cleanup(dest=DEST):
         if Links(old).refs != Links(page).refs:
             raise RuntimeError(f"Limpeza modificou referências: {rel}")
         prefix="../"*(len(rel.parts)-1)
-        sheet=prefix+"assets/editorial-clean.css?v=1"
+        sheet=prefix+"assets/editorial-clean.css?v=2"
         if "editorial-clean.css" not in page:
             page,n=re.subn(r"</head\s*>",lambda _: '<link rel="stylesheet" href="'+sheet+'">\n</head>',page,count=1,flags=re.I)
             if n!=1: raise RuntimeError(f"Sem head: {rel}")
