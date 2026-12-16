@@ -85,3 +85,23 @@ body .ed-toolbar{display:flex;justify-content:flex-end;min-height:0;padding-bloc
 body .ed-toolbar .ed-actions{margin-inline-start:auto}
 body .ed-toolbar:empty{display:none}
 body .ed-route,body .fx-breadcrumb,body .crumb,body .breadcrumb,body .breadcrumbs{display:none!important}
+
+/* Segunda inspeção: fichas curtas e catálogos reais. */
+body.fx-school .hero,body.fx-director .hero,body.brigade-local :is(.hero,.fx-intro){background:#f7f8f4!important;background-image:none!important}
+body.fx-school .hero-inner,body.fx-director .hero-inner,body.brigade-local .hero-inner{min-height:0!important;padding:24px 0!important}
+body.fx-school .hero-inner:not(:has(>img)),body.fx-director .hero-inner:not(:has(>img)),body.brigade-local .hero-inner:not(:has(>img)){display:block!important}
+body.fx-school .hero-inner:not(:has(>img))>div,body.fx-director .hero-inner:not(:has(>img))>div,body.brigade-local .hero-inner:not(:has(>img))>div{max-width:100%}
+body.fx-school .hero h1,body.fx-director .hero h1,body.brigade-local .hero h1{font-size:clamp(26px,3.4vw,39px)!important;line-height:1.2}
+body.fx-school .footer,body.fx-director .footer,body.brigade-local .footer{background:#edf0eb!important;color:#283b32!important}
+body.fx-school .footer :is(a,strong,.legal),body.fx-director .footer :is(a,strong,.legal),body.brigade-local .footer :is(a,strong,.legal){color:#283b32!important;opacity:1!important;text-shadow:none!important}
+body.fx-director.ed-sub.ed-school .school-directory{display:block!important}
+body.fx-director.ed-sub.ed-school .school-directory .school-entry{display:grid!important;grid-template-columns:44px 95px minmax(0,2fr) minmax(0,1fr)!important;align-items:center;gap:12px;padding:12px 0!important;min-height:0;background:transparent!important;border-bottom:1px solid #cbd2ce}
+body.fx-director .school-directory .school-entry img{width:42px!important;height:45px!important}
+body.fx-director .school-directory .school-entry h3{font-size:15px}
+body.fx-director .school-directory .school-entry p{color:#46584f}
+body.brigade-local.fx-page .fx-grid{display:block!important}
+body.brigade-local.fx-page .fx-card-unit{display:grid!important;grid-template-columns:110px minmax(0,1fr);border:0!important;border-bottom:1px solid #cbd2ce!important;background:transparent!important;padding:13px 0!important;min-height:0!important}
+body.brigade-local.fx-page .fx-section{padding:22px 0}
+body.brigade-local.fx-page .fx-intro .fx-wrap{padding-block:0}
+body.unit3 .u-top .ed-wrap{justify-content:flex-end}
+@media(max-width:640px){body.fx-director.ed-sub.ed-school .school-directory .school-entry{grid-template-columns:42px minmax(0,1fr)!important;gap:3px 12px}body.fx-director .school-directory .school-entry img{grid-row:span 3}body.fx-director .school-directory .school-entry :is(span,h3,p){grid-column:2}body.brigade-local.fx-page .fx-card-unit{grid-template-columns:1fr;gap:4px}}
