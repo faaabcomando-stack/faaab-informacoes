@@ -16,7 +16,7 @@ WEB_DIRS = {
     "policia-militar", "portais", "publicacoes", "patentes",
     "verificacao-png", "verificacao-visual",
 }
-WEB_ROOT = {"index.html", "hierarquia.html", "patente.html", "publicacoes.html", "creditos.html", "privacidade.html", "termos.html", "roblox-connect.html"}
+WEB_ROOT = {"index.html", "hierarquia.html", "patente.html", "publicacoes.html", "creditos.html", "privacidade.html", "termos.html", "roblox-connect.html", "apoie.html"}
 SUFFIXES = {".html", ".css", ".js", ".json", ".png", ".webp", ".jpg", ".jpeg",
             ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".txt", ".mp4", ".webm", ".pdf", ".glb"}
 BAD_NAMES = {".secret", ".env", ".roblosecurity", "secret", "secret.json",
@@ -555,6 +555,9 @@ def build():
     from refine_batch2 import refine_batch2
     refine_batch2(DEST)
     prepare_search_index()
+    for name in ('apoie.html', 'assets/apoie.js', 'assets/apoie.css'):
+        if not (DEST / name).is_file():
+            raise RuntimeError('Apoio não publicado: ' + name)
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
 
