@@ -1,241 +1,26 @@
-/*
- * FAAAB / Publicações
- * A foto aérea ocupa o fundo da página inteira, sem se repetir em seções.
- * Os painéis permanecem vazios até o cadastro de notícias reais.
- * O cabeçalho replica as proporções da página inicial.
- */
-body.publicacoes-page {
-  min-height: 100vh;
-  color: #fff;
-  background-color: #132d3d;
-  background-image:
-    linear-gradient(180deg, rgba(6,23,34,.50) 0%, rgba(5,26,39,.43) 23%, rgba(7,28,41,.69) 67%, rgba(4,20,32,.87) 100%),
-    url("https://cdn6.campograndenews.com.br/uploads/noticias/2020/03/10/ejabftkyu32p.jpg");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-body.publicacoes-page .header {
-  position: absolute !important;
-  inset: 0 0 auto;
-  z-index: 45;
-  background: transparent !important;
-  border-bottom: 1px solid rgba(255,255,255,.26) !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-body.publicacoes-page .header-inner { min-height: 79px; }
-body.publicacoes-page .identity { gap: 12px; max-width: 640px; }
-body.publicacoes-page .identity img {
-  width: 44px; height: 44px;
-  background: transparent;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 5px #05151e9c);
-}
-body.publicacoes-page .identity-text strong {
-  font-size: clamp(13px,1.25vw,17px);
-  font-weight: 760;
-  letter-spacing: -.015em;
-  line-height: 1.18;
-  color: #fff;
-  text-shadow: 0 2px 9px #001823;
-}
-body.publicacoes-page .nav a {
-  font-size: 12px;
-  color: #fff;
-  text-shadow: 0 2px 9px #001823;
-}
-body.publicacoes-page .nav a:hover,
-body.publicacoes-page .nav a[aria-current="page"] { color: #fff; }
-body.publicacoes-page .nav a[aria-current="page"]::after { height: 2px; }
-
-body.publicacoes-page .news-2026-main {
-  min-height: 100vh;
-  padding: 0 0 100px;
-  background: transparent;
-}
-body.publicacoes-page .publication-head {
-  padding-top: clamp(142px, 13vw, 180px);
-  padding-bottom: 32px;
-}
-body.publicacoes-page .publication-eyebrow {
-  margin: 0 0 12px;
-  color: #eed4a7;
-  font-size: 11px;
-  font-weight: 820;
-  letter-spacing: .17em;
-  text-shadow: 0 2px 8px #071925;
-}
-body.publicacoes-page .publication-head h1 {
-  margin: 0;
-  font-size: clamp(43px, 5vw, 72px);
-  font-weight: 800;
-  letter-spacing: -.052em;
-  line-height: 1.08;
-  text-shadow: 0 4px 22px rgba(1,19,31,.72);
-}
-body.publicacoes-page .publication-content { margin-bottom: 49px; }
-body.publicacoes-page .publication-section-heading {
-  display: flex;
-  align-items: center;
-  min-height: 45px;
-  margin: 0 0 19px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255,255,255,.4);
-}
-body.publicacoes-page .publication-section-heading h2 {
-  font-size: clamp(19px, 2.2vw, 28px);
-  font-weight: 740;
-  letter-spacing: -.025em;
-  margin: 0;
-  text-shadow: 0 2px 12px #021927;
-}
-body.publicacoes-page .publication-feature-grid {
-  display: grid;
-  grid-template-columns: minmax(0,1.75fr) minmax(0,1fr);
-  gap: 14px;
-  height: clamp(335px, 35vw, 468px);
-}
-body.publicacoes-page .publication-side {
-  min-width: 0;
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 14px;
-}
-body.publicacoes-page .publication-slot {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-  background: linear-gradient(180deg,rgba(15,47,65,.14),rgba(8,30,44,.54));
-  border: 1px solid rgba(255,255,255,.39);
-  box-shadow: inset 0 0 0 1px rgba(5,23,36,.12), 0 12px 28px rgba(0,15,29,.1);
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
-}
-body.publicacoes-page .publication-slot::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  width: 26%;
-  background: #c7af84;
-}
-body.publicacoes-page .publication-slot-small::before { width: 18%; }
-
-body.publicacoes-page .publication-carousel-section { padding-bottom: 8px; }
-body.publicacoes-page .publication-carousel {
-  min-height: clamp(260px, 31vw, 390px);
-  position: relative;
-  border: 1px solid rgba(255,255,255,.4);
-  box-shadow: 0 14px 32px rgba(0,17,30,.12);
-  overflow: hidden;
-  background: linear-gradient(100deg,rgba(7,30,44,.47),rgba(11,40,57,.18),rgba(7,30,44,.5));
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
-}
-body.publicacoes-page .publication-carousel-window,
-body.publicacoes-page .publication-carousel-slide {
-  position: absolute;
-  inset: 0;
-}
-body.publicacoes-page .publication-carousel-control {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 47px;
-  height: 53px;
-  border: 1px solid rgba(255,255,255,.48);
-  background: rgba(8,30,43,.5);
-  color: #fff;
-  font-size: 35px;
-  line-height: 1;
-}
-body.publicacoes-page .publication-carousel-control:disabled {
-  cursor: default;
-  opacity: .5;
-}
-body.publicacoes-page .publication-carousel-previous { left: 18px; }
-body.publicacoes-page .publication-carousel-next { right: 18px; }
-body.publicacoes-page .publication-carousel-dots {
-  position: absolute;
-  bottom: 24px;
-  left: 0;right: 0;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-body.publicacoes-page .publication-carousel-dots span {
-  display: block;
-  width: 38px;
-  height: 3px;
-  background: rgba(255,255,255,.64);
-}
-body.publicacoes-page .footer {
-  position: relative;
-  background: rgba(7,26,39,.77);
-  border-top: 1px solid rgba(255,255,255,.2);
-}
-body.publicacoes-page .publication-credit-link {
-  color: #e4edf0;
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-body.publicacoes-page .footer-legal { color: #d4e2e8; }
-
-@media (max-width: 760px) {
-  body.publicacoes-page .header-inner { min-height: 68px; }
-  body.publicacoes-page .identity img { width: 40px; height: 40px; }
-  body.publicacoes-page .identity-text strong { font-size: 12px; max-width: 280px; }
-  body.publicacoes-page .menu-toggle {
-    height: 37px;
-    color: #fff;
-    background: rgba(8,27,41,.44);
-    border: 1px solid rgba(255,255,255,.45);
-  }
-  body.publicacoes-page .menu-icon i { background: #fff; }
-  body.publicacoes-page .nav {
-    background: rgba(8,28,43,.97);
-    border-top: 1px solid rgba(255,255,255,.2);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-  body.publicacoes-page .nav a { color: #fff; }
-  body.publicacoes-page .publication-head {
-    padding-top: 123px;
-    padding-bottom: 27px;
-  }
-  body.publicacoes-page .publication-feature-grid {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-  body.publicacoes-page .publication-slot-feature { min-height: 335px; }
-  body.publicacoes-page .publication-side {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 190px;
-  }
-  body.publicacoes-page .publication-carousel { min-height: 280px; }
-  body.publicacoes-page .news-2026-main { padding-bottom: 68px; }
-}
-@media (max-width: 480px) {
-  body.publicacoes-page .identity img { width: 36px; height: 36px; }
-  body.publicacoes-page .identity-text strong { font-size: 11px; max-width: 220px; }
-  body.publicacoes-page .publication-head { padding-top: 110px; }
-  body.publicacoes-page .publication-slot-feature { min-height: 295px; }
-  body.publicacoes-page .publication-side {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 185px);
-  }
-  body.publicacoes-page .publication-carousel { min-height: 240px; }
-  body.publicacoes-page .publication-carousel-control { width: 35px; height: 41px; }
-  body.publicacoes-page .publication-carousel-previous { left: 10px; }
-  body.publicacoes-page .publication-carousel-next { right: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body.publicacoes-page { scroll-behavior: auto; }
-}
+/* Noticiário: arquivo de publicações, não uma capa promocional. */
+body.publicacoes-page{min-height:100vh;background:#f7f7f3;color:#252e33;display:flex;flex-direction:column}
+body.publicacoes-page .header{position:relative!important;inset:auto!important;background:white!important;border-top:5px solid #17394b;border-bottom:1px solid #cbd3d5!important;box-shadow:none!important;backdrop-filter:none!important}
+body.publicacoes-page .header-inner{min-height:92px}
+body.publicacoes-page .identity img{width:57px;height:57px;object-fit:contain;filter:none}
+body.publicacoes-page .identity-text strong{font:700 19px/1.23 Georgia,serif;color:#163b50;text-shadow:none}
+body.publicacoes-page .nav a{font:600 13px/1.3 Arial,sans-serif;color:#243f4c;text-shadow:none}
+body.publicacoes-page .nav a[aria-current="page"]::after{background:#17394b;height:2px}
+body.publicacoes-page .news-2026-main{flex:1;min-height:0;padding:36px 0 64px;background:transparent}
+body.publicacoes-page .publication-head,body.publicacoes-page .publication-content{width:min(1080px,calc(100% - 48px));margin-inline:auto}
+body.publicacoes-page .publication-head{padding:0 0 26px;border-bottom:1px solid #bfc9cc}
+body.publicacoes-page .publication-head h1{margin:0;font:700 clamp(29px,4vw,43px)/1.2 Georgia,serif;color:#193a4a;text-shadow:none}
+body.publicacoes-page .publication-content{padding-top:24px}
+body.publicacoes-page .publication-section-heading{margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #cbd3d5}
+body.publicacoes-page .publication-section-heading h2{font:700 23px/1.3 Georgia,serif;margin:0;color:#193a4a;text-shadow:none}
+body.publicacoes-page #publication-status{color:#4a5960;margin:0 0 18px;font-size:15px}
+body.publicacoes-page .publication-list{display:block}
+body.publicacoes-page .publication-list .fx-story{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid #cbd3d5;background:transparent;color:#193a4a}
+body.publicacoes-page .publication-list .fx-story::before{display:none}
+body.publicacoes-page .publication-list .fx-story-photo{position:static;width:160px;height:100px;object-fit:cover;flex:none;z-index:auto}
+body.publicacoes-page .publication-list .fx-story-text{margin:0;padding:0;gap:4px}
+body.publicacoes-page .publication-list .fx-story strong{font-size:19px;line-height:1.35}
+body.publicacoes-page .publication-list .fx-story time,body.publicacoes-page .publication-list .fx-story-kind,body.publicacoes-page .publication-list .fx-story-credit{color:#465a65;font-weight:400;letter-spacing:normal;text-transform:none;font-size:13px}
+body.publicacoes-page .footer{background:#193949;color:#fff;margin-top:0}
+body.publicacoes-page .footer a,body.publicacoes-page .footer-legal{color:#e5edf0}
+@media(max-width:760px){body.publicacoes-page .header-inner{min-height:74px}body.publicacoes-page .identity img{width:42px;height:42px;flex:0 0 42px}body.publicacoes-page .news-2026-main{padding:25px 0 44px}body.publicacoes-page .publication-head,body.publicacoes-page .publication-content{width:calc(100% - 34px)}body.publicacoes-page .publication-list .fx-story-photo{width:100px;height:80px}}
