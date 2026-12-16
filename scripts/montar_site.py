@@ -429,6 +429,45 @@ def refine_school_and_unit_pages(dest=DEST):
     print(f"SCHOOL_UNIT_EDITORIAL schools={schools} units={units}")
 
 
+
+def audit_portal_navigation(dest=DEST):
+    """Main institution menus must navigate to pages, not section fragments."""
+    from html.parser import HTMLParser
+    from urllib.parse import urlsplit, unquote
+    import json
+    class Menu(HTMLParser):
+        def __init__(self, markup):
+            super().__init__()
+            self.nav=[];self.links=[]
+            self.feed(markup)
+        def handle_starttag(self, tag, attrs):
+            a=dict(attrs)
+            if tag=="nav":
+                self.nav.append(("v3-nav" in a.get("class","").split(),a.get("aria-label","")))
+            if tag=="a" and self.nav and self.nav[-1][0]:
+                self.links.append(a.get("href",""))
+        def handle_endtag(self, tag):
+            if tag=="nav" and self.nav:self.nav.pop()
+    checked=0;issues=[]
+    for page in sorted(dest.rglob("*.html")):
+        for href in Menu(page.read_text(encoding="utf-8")).links:
+            checked+=1
+            u=urlsplit(href)
+            if u.scheme or u.netloc:continue
+            if u.fragment:
+                issues.append({"page":str(page.relative_to(dest)),"href":href,"issue":"menu_fragment"})
+                continue
+            target=(page.parent/unquote(u.path)).resolve() if u.path else page
+            if target.is_dir():target=target/"index.html"
+            if not target.is_file():
+                issues.append({"page":str(page.relative_to(dest)),"href":href,"issue":"missing_page"})
+    report={"links_checked":checked,"issues":issues}
+    print("PORTAL_NAVIGATION "+json.dumps(report,ensure_ascii=False))
+    # Preserve exceptions in other nav systems (rank tabs, accessibility skip, long document contents).
+    for issue in issues:
+        if issue["page"] in {"exercito/index.html","exercito/organizacao.html","exercito/comandos.html","marinha/index.html"}:
+            raise RuntimeError("Menu institucional inválido: "+str(issue))
+
 def build():
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -491,6 +530,7 @@ def build():
     audit_rank_output()
     clean_repeated_identity()
     editorial_cleanup()
+    audit_portal_navigation()
     prepare_search_index()
     print(f"Enciclopédia: {len(expected)} páginas incluídas e padronizadas.")
     print(f"Site público montado: {copied} arquivos permitidos.")
