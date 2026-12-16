@@ -40,3 +40,13 @@ body.rank-article .panel h2{font-family:Georgia,serif}
 body :is(.fx-page,.rank-article,.rank-index,.ed) main p{max-width:85ch}
 body [hidden]{display:none!important}
 @media(max-width:760px){body .quadro-comando{min-height:clamp(355px,105vw,480px)}body .quadro-titulo h2,body .quadro-comando:is([data-force="pm"],[data-force="cbm"]) h2{font-size:clamp(30px,8vw,46px)}body.fx-page .fx-grid{gap:0 18px}body.fx-page .fx-section{padding:23px 0}}
+
+/* Índices de consulta: linhas de referência, não uma vitrine de cartões. */
+body.fx-page #catalogo-escolas{display:block;border-top:1px solid var(--fx-line)}
+body.fx-page #catalogo-escolas .fx-card-unit{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2.6fr) minmax(0,1.5fr);gap:10px 22px;align-items:start;min-height:0;padding:13px 8px}
+body.fx-page #catalogo-escolas .fx-unit-code{font-size:14px;letter-spacing:0}
+body.fx-page #catalogo-escolas .fx-stage{display:block;font-size:12px;font-weight:400!important}
+body.fx-page #catalogo-escolas .fx-unit-parent{font-size:13px}
+body.fx-page #catalogo-escolas .fx-card-unit strong{font-weight:600;line-height:1.45}
+body.publicacoes-page .publication-head h1,body.rank-index .hero h1,body.rank-article .rank-masthead h1{font:700 clamp(29px,4vw,43px)/1.2 Georgia,serif!important}
+@media(max-width:640px){body.fx-page #catalogo-escolas .fx-card-unit{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}body.fx-page #catalogo-escolas .fx-stage{display:inline;margin-left:6px}body.fx-page #catalogo-escolas .fx-unit-parent{font-size:12px}}
