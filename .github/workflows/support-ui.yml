@@ -1,0 +1,22 @@
+name: Validar clube de apoio FAAAB
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/support-ui.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright
+      - run: python -m playwright install chromium --with-deps
+      - run: node --check assets/apoie.js
+      - run: python scripts/test_apoie.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: support-page-screenshots
+          path: apoie-*.png
