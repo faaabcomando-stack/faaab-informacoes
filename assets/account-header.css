@@ -1,0 +1,14 @@
+/* Conta no cabeçalho aprovado, sem trocar o menu nem a capa. */
+body.home .header-inner{gap:clamp(8px,1.4vw,22px)}
+body.home .nav{gap:2px}
+body.home .nav a{padding-inline:clamp(6px,1.1vw,15px)}
+.account-header{display:flex;align-items:center;gap:9px;flex:0 0 auto;color:inherit;position:relative;z-index:7;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+body.home .account-header{color:#fff;text-shadow:0 1px 6px #13252f}
+.account-circle{width:36px;height:36px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;background:rgba(21,40,52,.25)}
+.account-circle img{display:block;width:100%;height:100%;object-fit:cover}
+.account-circle svg{width:20px;height:20px}
+.account-header:focus-visible{outline:2px solid #e5c584;outline-offset:4px;border-radius:4px}
+.account-header[data-profile="yes"] .account-caption{display:none}
+.account-header [hidden]{display:none!important}
+@media(min-width:761px) and (max-width:1050px){body.home .identity-text strong{font-size:12px}body.home .nav a{font-size:11px;padding-inline:5px}.account-caption{display:none}}
+@media(max-width:760px){.account-caption{display:none}.account-circle{width:38px;height:38px}.header .account-header{order:5}.header .header-inner{gap:9px}.header .identity-mobile small{font-size:9px}}
