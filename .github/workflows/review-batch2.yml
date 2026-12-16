@@ -1,0 +1,33 @@
+name: BrasilScript - revisão editorial lote 2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/review-batch2.yml', 'scripts/brasilscript_editorial/review_batch2.py', 'scripts/refine_batch2.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Recuperar dados de comando publicados, sem credenciais
+        run: |
+          mkdir -p assets/comando
+          curl --fail --silent --show-error --retry 2 --max-time 30 https://faaabcomando-stack.github.io/faaab-informacoes/assets/comando/titulares.json -o assets/comando/titulares.json
+          python -m json.tool assets/comando/titulares.json > /dev/null
+      - run: python scripts/brasilscript_editorial/review_batch2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch2-page-review
+          path: review-batch2/
+          retention-days: 30
