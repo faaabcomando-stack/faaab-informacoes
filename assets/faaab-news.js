@@ -1,7 +1,7 @@
 /* Publicação editorial FAAAB. Só exibe itens com estado publicado. */
 (()=>{
 'use strict';
-const central=document.querySelector('.publication-feature-grid');
+const central=document.querySelector('#publication-list');
 const force=document.body.dataset.forceNews;
 if(!central&&!force)return;
 const source=central?'assets/publicacoes-data.json':'../assets/publicacoes-data.json';
@@ -30,45 +30,15 @@ fetch(source,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catálogo indisp
  if(!Array.isArray(items))throw Error('Catálogo inválido');
  const news=items.filter(valid).sort((a,b)=>b.data.localeCompare(a.data));
  if(central){
-   const more=document.querySelector('.publication-carousel-section');
+   const status=document.querySelector('#publication-status');
    if(!news.length){
      central.hidden=true;
-     if(more)more.hidden=true;
-     const empty=document.createElement('p');empty.className='publication-empty-note';empty.textContent='Ainda não há publicações cadastradas.';central.before(empty);
+     status.textContent='Ainda não há publicações cadastradas.';
      return;
    }
-   const slots=[...central.querySelectorAll('.publication-slot')];
-   slots.forEach((slot,i)=>{if(i>=news.length)slot.hidden=true;});
-   news.slice(0,3).forEach((n,i)=>{
-     if(!slots[i])return;
-     const slot=slots[i];slot.removeAttribute('role');slot.removeAttribute('aria-label');slot.replaceChildren(item(n,'fx-story-feature'));
-   });
-   const rest=news.slice(3);
-   if(!rest.length){if(more)more.hidden=true;return;}
-   const carousel=document.querySelector('.publication-carousel');
-   const win=carousel?.querySelector('.publication-carousel-window');
-   const prev=carousel?.querySelector('.publication-carousel-previous');
-   const next=carousel?.querySelector('.publication-carousel-next');
-   const dots=carousel?.querySelector('.publication-carousel-dots');
-   if(!win||!carousel||!dots)return;
-   const slides=rest.map(n=>item(n,'fx-story-carousel'));let index=0;
-   const paint=()=>{
-     win.replaceChildren(slides[index]);
-     dots.replaceChildren(...slides.map((_,i)=>{
-       const mark=document.createElement('span');
-       mark.className=i===index?'is-selected':'';
-       return mark;
-     }));
-     carousel.setAttribute('aria-label','Notícia '+(index+1)+' de '+slides.length);
-   };
-   prev.disabled=next.disabled=slides.length<=1;
-   prev.addEventListener('click',()=>{index=(index+slides.length-1)%slides.length;paint()});
-   next.addEventListener('click',()=>{index=(index+1)%slides.length;paint()});
-   carousel.addEventListener('keydown',e=>{
-     if(e.key==='ArrowLeft'&&!prev.disabled){e.preventDefault();prev.click();}
-     if(e.key==='ArrowRight'&&!next.disabled){e.preventDefault();next.click();}
-   });
-   paint();
+   central.replaceChildren(...news.map(n=>item(n,'fx-story-list')));
+   central.hidden=false;
+   status.textContent=news.length===1?'1 publicação':news.length+' publicações';
  }else{
    const matched=news.filter(n=>n.forca===force);
    if(!matched.length)return;
@@ -78,5 +48,5 @@ fetch(source,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catálogo indisp
    matched.forEach(n=>grid.append(item(n,'fx-story-force')));
    target.replaceWith(grid);
  }
-}).catch(err=>{console.warn('Noticiário FAAAB: conteúdo não carregado.',err.message)});
+}).catch(err=>{const status=document.querySelector('#publication-status');if(status)status.textContent='Não foi possível carregar as publicações.';console.warn('Noticiário FAAAB: conteúdo não carregado.',err.message)});
 })();
