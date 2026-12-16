@@ -19,6 +19,11 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
+      - name: Recuperar dados de comando publicados, sem credenciais
+        run: |
+          mkdir -p assets/comando
+          curl --fail --silent --show-error --retry 2 --max-time 30 https://faaabcomando-stack.github.io/faaab-informacoes/assets/comando/titulares.json -o assets/comando/titulares.json
+          python -m json.tool assets/comando/titulares.json > /dev/null
       - run: python scripts/brasilscript_editorial/review_twenty.py
       - uses: actions/upload-artifact@v4
         if: always()
