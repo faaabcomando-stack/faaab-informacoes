@@ -325,7 +325,7 @@ def editorial_cleanup(dest=DEST):
         if Links(old).refs != Links(page).refs:
             raise RuntimeError(f"Limpeza modificou referências: {rel}")
         prefix="../"*(len(rel.parts)-1)
-        sheet=prefix+"assets/editorial-clean.css?v=2"
+        sheet=prefix+"assets/editorial-clean.css?v=3"
         if "editorial-clean.css" not in page:
             page,n=re.subn(r"</head\s*>",lambda _: '<link rel="stylesheet" href="'+sheet+'">\n</head>',page,count=1,flags=re.I)
             if n!=1: raise RuntimeError(f"Sem head: {rel}")
@@ -381,6 +381,53 @@ def refine_rank_text(dest=DEST):
         if new!=old:
             path.write_text(new,encoding="utf-8");pages+=1
     print(f"RANK_EDITORIAL pages={pages} changes={changes}")
+
+
+def refine_school_and_unit_pages(dest=DEST):
+    """Compact catalogue-derived pages; never infer unrecorded courses or duties."""
+    from html import escape, unescape
+    from html.parser import HTMLParser
+    from collections import Counter
+
+    class Refs(HTMLParser):
+        def __init__(self, markup):
+            super().__init__()
+            self.refs=Counter()
+            self.feed(markup)
+        def handle_starttag(self, tag, attrs):
+            for k,v in attrs:
+                if k in ("href","src","id") and v:
+                    self.refs[(tag,k,v)]+=1
+    schools=0; units=0
+    school_pattern=re.compile(
+        r'<section class="section"><div class="wrap"><h2>Atuação e formação</h2><div class="unit-group"><p>([^<]+)\. As seleções e os cursos são divulgados pelos órgãos responsáveis\.</p></div></div></section>'
+        r'<section class="section"><div class="wrap"><h2>Notícias</h2><div class="empty"><p>Não há publicação cadastrada para esta escola\.</p><p>(.*?)</p></div></div></section>',re.S)
+    for path in sorted((dest/"escolas").glob("*/index.html")):
+        old=path.read_text(encoding="utf-8")
+        if 'fx-school' not in old:continue
+        match=school_pattern.search(old)
+        if not match:continue
+        # The existing subtitle carries the school's specific documented purpose.
+        purpose=re.search(r'<p class="sub">([^<]+)</p>',old)
+        if not purpose or unescape(purpose.group(1)).strip()!=unescape(match.group(1)).strip():continue
+        new=old[:match.start()]+(
+            '<section class="section school-reference"><div class="wrap">'
+            '<h2>Seleções, cursos e comunicados</h2>'
+            '<p>Não há publicações cadastradas para esta escola. Consulte o órgão de ensino responsável.</p>'
+            '<nav class="school-reference-links" aria-label="Consultas relacionadas">'+match.group(2)+'</nav>'
+            '</div></section>')+old[match.end():]
+        # Keep every pre-existing link, image and anchor.
+        if Refs(old).refs != Refs(new).refs:raise RuntimeError(f"Referências alteradas: {path}")
+        path.write_text(new,encoding="utf-8");schools+=1
+    for path in sorted((dest/"bombeiros/grupamentos").glob("*/index.html")):
+        old=path.read_text(encoding="utf-8")
+        new,n=re.subn(r'<p>Este é o portal do [A-Za-z0-9-]+\. As informações de seleção e cursos serão publicadas pelo próprio grupamento\.</p>',
+            '<p>Seleções e cursos: consulte os comunicados do grupamento.</p>',old)
+        if n:
+            if Refs(old).refs != Refs(new).refs:raise RuntimeError(f"Referências alteradas: {path}")
+            path.write_text(new,encoding="utf-8");units+=1
+    print(f"SCHOOL_UNIT_EDITORIAL schools={schools} units={units}")
+
 
 def build():
     if DEST.exists():
@@ -440,6 +487,7 @@ def build():
         page = format_rank_page(page, rel, prefix)
         path.write_text(page, encoding="utf-8")
     refine_rank_text()
+    refine_school_and_unit_pages()
     audit_rank_output()
     clean_repeated_identity()
     editorial_cleanup()
