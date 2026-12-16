@@ -48,7 +48,10 @@ with sync_playwright() as p:
             page.on("pageerror",lambda e:errors.append(str(e)[:180]))
             url=BASE+rel
             if phase=="before":
-                page.route(url,lambda route,markup=before[rel]:route.fulfill(status=200,content_type="text/html; charset=utf-8",body=markup))
+                markup=before[rel]
+                def respond(route):
+                    route.fulfill(status=200,content_type="text/html; charset=utf-8",body=markup)
+                page.route(url,respond)
             try:
                 response=page.goto(url,wait_until="domcontentloaded",timeout=15000)
                 page.wait_for_timeout(350)
