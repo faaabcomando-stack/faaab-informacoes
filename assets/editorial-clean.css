@@ -136,3 +136,15 @@ body.editorial-batch2.ed-cfn .cfn-lead{background:#f4f7f8!important;color:#193e5
 body.editorial-batch2.ed-cfn .cfn-lead :is(h1,p){color:#193e57!important}
 body.editorial-batch2.bgp-site .bgp-hero{padding:12px 0!important}
 body.editorial-batch2 .bgp-main{padding-block:25px 38px!important}
+
+/* Siglas identificam unidades; não substituem brasões. */
+body.editorial-batch2 :is(.cmp-wordmark,.unit-symbol,.u-code,.cmp-unit-code){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#344b3b!important;min-width:0!important;width:auto!important;height:auto!important;padding:0!important;font-weight:700;letter-spacing:normal}
+body.editorial-batch2 .cmp-unit-code{min-width:64px!important}
+body.editorial-batch2.brigade-local .fx-brand{display:block}
+body.editorial-batch2 .fx-brand small{display:block}
+body.editorial-batch2.ed-cfn .cfn-org ul{display:block}
+body.editorial-batch2.ed-cfn .cfn-org li{padding:8px 0}
+body.editorial-batch2 .cmp-site .cmp-note{margin-top:12px}
+body.editorial-batch2.cmp-site .eb-division-mast{padding-block:12px!important}
+body.editorial-batch2.brigade-local.ed-sub.ed-directory .unit-group{border:0!important;background:transparent!important;padding-inline:0!important}
+@media(max-width:700px){body.editorial-batch2 .fx-head .fx-brand{max-width:100%;line-height:1.25}body.editorial-batch2 .fx-head .fx-brand small{font-size:12px;line-height:1.4}body.editorial-batch2 .u-title{align-items:center}body.editorial-batch2 .cfn-org{padding-block:16px}}
